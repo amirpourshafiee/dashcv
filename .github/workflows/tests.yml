@@ -1,0 +1,36 @@
+# Every pull request, every push to main, and by hand from the Actions tab.
+name: tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:  # a new push to a pull request stops the run of the push before it; runs on main always finish
+  group: tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: linux-x86, os: ubuntu-latest}
+          - {name: linux-arm, os: ubuntu-24.04-arm}
+          - {name: mac-arm, os: macos-latest}
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install numpy==2.5.3 opencv-python-headless==5.0.0.93 pytest pybind11
+      - run: bash scripts/build_native.sh
+      - run: python -m pytest -q -rs
+      - name: Tests without the C++ core
+        run: DASHCV_NATIVE=0 python -m pytest -q -rs
