@@ -17,6 +17,11 @@ case "$(uname -m)" in
        git -C "$tmp" checkout -q FETCH_HEAD; mkdir -p native/simde; cp -R "$tmp"/. native/simde/; rm -rf native/simde/.git "$tmp"
      fi ;;
 esac
+# A macOS upgrade can leave the command line tools without their C++ headers ("'cstdint' file not found") while the SDK still has a copy: use that one.
+if [ "$(uname -s)" = Darwin ] && ! echo '#include <cstdint>' | $CXX -std=c++17 -x c++ -fsyntax-only - 2>/dev/null; then
+  HEADERS="$(xcrun --show-sdk-path 2>/dev/null)/usr/include/c++/v1"
+  [ -f "$HEADERS/cstdint" ] && FLAGS="$FLAGS -nostdinc++ -isystem $HEADERS"
+fi
 [ "$(uname -s)" = Darwin ] && FLAGS="$FLAGS -undefined dynamic_lookup" || FLAGS="$FLAGS -pthread"
 OUT=${OUT:-"src/dashcv/_native$($PY -c "import sysconfig; print(sysconfig.get_config_var('EXT_SUFFIX'))")"}
 $CXX $FLAGS $($PY -m pybind11 --includes) native/dash.cpp native/core.cpp native/match_i8.cpp native/parallel.cpp native/bind.cpp -o "$OUT"

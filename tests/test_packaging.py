@@ -46,3 +46,26 @@ def test_the_license_texts_are_shipped():
     text = (ROOT / "native/LICENSES.txt").read_text()
     assert all(x in text for x in ("Wenzel Jakob", "Evan Nemerson", "Apache License", "kornia"))
     assert "native/LICENSES.txt" in (ROOT / "pyproject.toml").read_text()
+
+
+@pytest.mark.parametrize("missing, in_sdk, fallback", [(True, True, True), (True, False, False), (False, True, False)])
+def test_a_mac_without_cpp_headers_builds_with_those_of_the_sdk(tmp_path, missing, in_sdk, fallback):
+    """macOS upgrades can remove the headers from the command line tools. Acted out with stand-ins for uname, xcrun and the compiler."""
+    repo, tools, headers = tmp_path / "repo", tmp_path / "bin", tmp_path / "sdk/usr/include/c++/v1"
+    (repo / "scripts").mkdir(parents=True)
+    (repo / "native/simde/x86").mkdir(parents=True)
+    (repo / "native/simde/x86/avx2.h").touch()  # so that nothing is downloaded
+    (repo / "scripts/build_native.sh").write_text((ROOT / "scripts/build_native.sh").read_text())
+    headers.mkdir(parents=True)
+    if in_sdk:
+        (headers / "cstdint").touch()
+    tools.mkdir()
+    log = tmp_path / "flags"
+    for name, body in {"uname": 'case "$1" in -s) echo Darwin;; *) echo arm64;; esac', "xcrun": f'echo "{tmp_path}/sdk"', "python-stub": "echo",
+                       "compiler": f'case "$*" in *-fsyntax-only*) cat >/dev/null; exit {int(missing)};; *) echo "$*" > "{log}";; esac'}.items():
+        (tools / name).write_text(f"#!/bin/bash\n{body}\n")
+        (tools / name).chmod(0o755)
+    env = {**os.environ, "PATH": f"{tools}{os.pathsep}{os.environ['PATH']}", "CXX": "compiler", "PYTHON": "python-stub", "OUT": str(tmp_path / "out.so")}
+    r = subprocess.run(["bash", str(repo / "scripts/build_native.sh")], env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert (f"-nostdinc++ -isystem {headers}" in log.read_text()) == fallback
