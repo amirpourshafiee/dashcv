@@ -9,4 +9,16 @@ Every method chose its image size (1024 or 1600 px) and PoseLib threshold on the
 
 **Score.** AUC@5 of the relative pose error with PoseLib (1000 to 10000 iterations), mean over three random orders of the matches.
 
+<a name="times"></a>**Times.** Seconds for two photos plus matching, without pose estimation, on 2 CPU cores: median over 11 of the test pairs, best of 3 tries per pair. XFeat runs with its authors' code and weights in PyTorch.
+XFeat was timed later than the rest (2026-12-26), in three runs together with DASH, RootSIFT and ORB. DASH came out 5 to 16% slower than in the README's table, and the other two up to 7% slower:
+
+| seconds per pair | run 1 | run 2 | run 3 | README |
+|---|---|---|---|---|
+| XFeat + LighterGlue, 4096 keypoints | 1.68 | 1.85 | 1.67 | 1.7 |
+| of which finding and describing keypoints | 0.59 | 0.66 | 0.56 | |
+| DASH, 8192 keypoints | 0.21 | 0.20 | 0.20 | 0.18 |
+| DASH, 16384 keypoints | 0.31 | 0.29 | 0.29 | 0.27 |
+| RootSIFT | 0.68 | 0.72 | 0.72 | 0.67 |
+| ORB | 0.31 | 0.30 | 0.30 | 0.30 |
+
 **Known imbalances.** DASH has 4 to 8 times ALIKED's keypoints. ETH3D's 3D points, which decide which pairs are drawn, were found with SIFT features, which may favour SIFT-like detectors a little, DASH included.

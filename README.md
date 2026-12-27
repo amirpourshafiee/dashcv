@@ -33,12 +33,13 @@ Relative camera pose on 1462 photo pairs from 17 ETH3D scenes that played no par
 | **DASH** (8192 keypoints) | 84.9 | 0.18 s |
 | DSP-SIFT (COLMAP) | 79.8 | 4.9 s |
 | RootSIFT (OpenCV) | 77.5 | 0.67 s |
-| XFeat + LighterGlue, 4096 keypoints | 73.0 | not timed |
+| XFeat + LighterGlue, 4096 keypoints | 73.0 | 1.7 s |
 | AKAZE (OpenCV) | 56.5 | 0.90 s |
 | SURF (OpenCV) | 51.2 | 2.0 s |
 | ORB (OpenCV) | 37.7 | 0.30 s |
 
-DASH is run with `consistent=True`. Times leave out pose estimation; those of ALIKED and DSP-SIFT come from an earlier run on the same kind of machine.
+DASH is run with `consistent=True`. Times leave out pose estimation. Those of ALIKED, DSP-SIFT and XFeat come from separate runs on the same kind of machine; how they compare: [`benchmark/README.md`](benchmark/README.md#times).
+DASH is C++ written for CPUs, while ALIKED and XFeat run in PyTorch.
 The error of every pair is in [`benchmark/eth3d_errors.json`](benchmark/eth3d_errors.json), and `python benchmark/scores.py` computes the accuracy column from it. How the test was set up: [`benchmark/README.md`](benchmark/README.md).
 
 **Where DASH is not the best choice**
