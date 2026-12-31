@@ -1,0 +1,14 @@
+{
+ "phone": {
+  "DASH, views": 151.6,
+  "LoMa-B64, micro": 1102.2,
+  "LoMa-B64, nano": 696.0,
+  "LoMa-B64, pico": 389.0
+ },
+ "hall": {
+  "DASH, views": 106.9,
+  "LoMa-B64, micro": 893.2,
+  "LoMa-B64, nano": 606.3,
+  "LoMa-B64, pico": 372.7
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "machine": "dashsdk 1.0.0, x86-64, Linux, gcc 13, matcher avx512vnni, short lists avx512bitalg, 2 cores",
+ "sizes": {
+  "640x480": {
+   "default": {
+    "ms": 104.0,
+    "keypoints": 3577,
+    "matches": 1343
+   },
+   "default, rotation given": {
+    "ms": 79.1,
+    "keypoints": 3577,
+    "matches": 1342
+   },
+   "embedded": {
+    "ms": 99.9,
+    "keypoints": 3590,
+    "matches": 2469
+   },
+   "embedded, rotation given": {
+    "ms": 90.0,
+    "keypoints": 3590,
+    "matches": 2450
+   },
+   "16384 keypoints": {
+    "ms": 108.9,
+    "keypoints": 3577,
+    "matches": 1343
+   },
+   "grow": {
+    "ms": 153.8,
+    "keypoints": 3577,
+    "matches": 2449
+   },
+   "everything": {
+    "ms": 285.1,
+    "keypoints": 7528,
+    "matches": 3903
+   }
+  },
+  "1600x1200": {
+   "default": {
+    "ms": 277.0,
+    "keypoints": 8192,
+    "matches": 1789
+   },
+   "default, rotation given": {
+    "ms": 231.8,
+    "keypoints": 8192,
+    "matches": 1787
+   },
+   "embedded": {
+    "ms": 218.5,
+    "keypoints": 8192,
+    "matches": 2793
+   },
+   "embedded, rotation given": {
+    "ms": 190.0,
+    "keypoints": 8192,
+    "matches": 2793
+   },
+   "16384 keypoints": {
+    "ms": 466.6,
+    "keypoints": 16384,
+    "matches": 4164
+   },
+   "grow": {
+    "ms": 343.0,
+    "keypoints": 8192,
+    "matches": 2833
+   },
+   "everything": {
+    "ms": 665.9,
+    "keypoints": 16384,
+    "matches": 5273
+   }
+  }
+ },
+ "threads": {
+  "1": {
+   "ms": 514.8,
+   "keypoints": 8192,
+   "matches": 1789
+  },
+  "2": {
+   "ms": 304.9,
+   "keypoints": 8192,
+   "matches": 1789
+  }
+ },
+ "budget": {
+  "1024": {
+   "ms": 148.8,
+   "keypoints": 1024,
+   "matches": 249
+  },
+  "2048": {
+   "ms": 164.1,
+   "keypoints": 2048,
+   "matches": 436
+  },
+  "4096": {
+   "ms": 207.1,
+   "keypoints": 4096,
+   "matches": 840
+  },
+  "8192": {
+   "ms": 295.6,
+   "keypoints": 8192,
+   "matches": 1789
+  },
+  "16384": {
+   "ms": 498.8,
+   "keypoints": 16384,
+   "matches": 4164
+  }
+ }
+}

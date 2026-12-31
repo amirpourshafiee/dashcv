@@ -1,0 +1,9 @@
+phone merged 68.5 ms 91 minus merged [0.0, 0.0]
+phone A 67.4 ms 78 minus merged [-2.8, 0.4]
+phone B 68.0 ms 116 minus merged [-2.3, 1.3]
+phone one look 62.8 ms 59 minus merged [-8.2, -3.2]
+rooms merged 19.9 ms 58 minus merged [0.0, 0.0]
+rooms A 17.8 ms 27 minus merged [-5.5, 0.8]
+rooms B 22.4 ms 39 minus merged [-0.7, 7.4]
+rooms one look 14.9 ms 26 minus merged [-9.4, -1.3]
+{'merged': 76.5, 'A': 55.1, 'B': 82.2, 'one look': 44.0}

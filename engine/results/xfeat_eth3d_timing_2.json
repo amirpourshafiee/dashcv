@@ -1,0 +1,32 @@
+{
+ "dash": {
+  "features": 0.199,
+  "match": 0.0,
+  "total": 0.199
+ },
+ "dash_twice": {
+  "features": 0.287,
+  "match": 0.0,
+  "total": 0.287
+ },
+ "xfeat_1600_4096|lighterglue": {
+  "features": 0.662,
+  "match": 1.183,
+  "total": 1.851
+ },
+ "xfeat_1600_4096|mnn": {
+  "features": 0.604,
+  "match": 0.062,
+  "total": 0.668
+ },
+ "rootsift_1600_8192|ratio0.8": {
+  "features": 0.601,
+  "match": 0.093,
+  "total": 0.717
+ },
+ "orb_1600_8192|ratio0.9": {
+  "features": 0.067,
+  "match": 0.236,
+  "total": 0.299
+ }
+}
