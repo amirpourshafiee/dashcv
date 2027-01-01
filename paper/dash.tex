@@ -14,29 +14,29 @@
 \maketitle
 
 \begin{abstract}
-Learned local features and matchers dominate image matching benchmarks, but many devices can offer only a general-purpose processor. We describe DASH (Determinant of Hessian with an Aligned multi-Support Hybrid descriptor), a local feature built from classical components and one learned linear projection, with a C++ implementation and a Python package. DASH detects determinant-of-Hessian blobs, describes them with gradient histograms over three window sizes, estimates one rotation for a whole image pair, and filters matches with AdaLAM. On 1462 pairs from 17 ETH3D scenes it reaches \ethA{} AUC@5$^\circ$ with 8192 keypoints and \ethB{} with 16384, against 86.2 for ALIKED with LightGlue at 2048 keypoints and 77.5 for RootSIFT. On a Pixel~4 it takes 166\,ms per $480\times640$ pair against 347\,ms for SIFT. The advantage does not carry over to hard conditions: on HardMatch and WxBS it is far behind LoMa, ALIKED and XFeat, and with a neural accelerator or a fast GPU its speed advantage largely disappears. We report these results together with the ideas that failed.
+Learned local features and matchers dominate image matching benchmarks, but many devices can offer only a general-purpose processor. We describe DASH (Determinant of Hessian with an Aligned multi-Support Hybrid descriptor), a local feature built from classical components and one learned linear projection, with a C++ implementation and a Python package. DASH detects determinant-of-Hessian blobs, describes them with gradient histograms over three window sizes, estimates one rotation for a whole image pair, and filters matches with AdaLAM (adaptive locally-affine matching). On 1462 pairs from 17 ETH3D scenes it reaches \ethA{} AUC@5$^\circ$ (area under the pose-error curve) with 8192 keypoints, \ethB{} with 16384 and \ethAll{} with all options on. ALIKED with LightGlue reaches 86.2 with 2048 keypoints and 89.4 with 8192, so plain DASH is below the larger setting and the full version is level with it. RootSIFT reaches 77.5. On a Pixel~4 the embedded preset takes 166\,ms per $480\times640$ pair against 347\,ms for SIFT. The accuracy does not carry over to hard conditions: DASH is far behind LoMa on HardMatch and WxBS and far behind ALIKED and XFeat on WxBS. With a phone's neural accelerator, a reduced LoMa is much more accurate than DASH's simplest mode for about 2.4 times the time. We report these results together with the ideas that failed.
 \end{abstract}
 
 \section{Introduction}
-SIFT \citep{lowe2004sift} and its descendants SURF \citep{bay2008surf}, ORB \citep{rublee2011orb} and AKAZE \citep{alcantarilla2013akaze} established the detect, describe and match pipeline. Learned detectors and descriptors \citep{detone2018superpoint,tyszkiewicz2020disk,zhao2023aliked,potje2024xfeat} and learned matchers \citep{sarlin2020superglue,lindenberger2023lightglue,nordstrom2026loma,edstedt2025romav2} are now clearly stronger on difficult pairs. Comparative studies have nevertheless found that carefully configured classical pipelines remain competitive in some conditions \citep{schonberger2017comparative,jin2021imc}.
+The scale-invariant feature transform (SIFT) \citep{lowe2004sift} and its descendants SURF \citep{bay2008surf}, ORB \citep{rublee2011orb} and AKAZE \citep{alcantarilla2013akaze} established the detect, describe and match pipeline. Learned detectors and descriptors \citep{detone2018superpoint,tyszkiewicz2020disk,zhao2023aliked,potje2024xfeat} and learned matchers \citep{sarlin2020superglue,lindenberger2023lightglue,nordstrom2026loma,edstedt2025romav2} are now clearly stronger on difficult pairs. Comparative studies have nevertheless found that carefully configured classical pipelines remain competitive in some conditions \citep{schonberger2017comparative,jin2021imc}.
 
 We ask a narrow question: how far can a feature without a neural network go on a processor, and where exactly does it stop being useful? The contribution is an engineering study, not a new principle. Its parts are (i) a combination of known components with measured contributions, (ii) a pairwise rotation estimate that avoids orienting every keypoint, (iii) an open implementation, and (iv) results, including negative ones, on benchmarks and devices.
 
 \section{Related work}
-\textbf{Detectors.} Scale and affine invariant interest points were studied by \citet{mikolajczyk2004affine}. \citet{lindeberg2015matching} compared generalised scale-space interest operators and found the determinant of the Hessian among the strongest. DASH uses it.
+\textbf{Detectors.} Scale and affine invariant interest points were studied by \citet{mikolajczyk2004affine}. \citet{lindeberg2015matching} compared generalised scale-space interest operators and found the determinant of the Hessian among the strongest. DASH uses it. SURF \citep{bay2008surf} also builds on the determinant of the Hessian, approximated with box filters.
 
 \textbf{Descriptors.} RootSIFT \citep{arandjelovic2012three} improves SIFT by comparing histograms with the Hellinger kernel. DSP-SIFT \citep{dong2015dsp} pools descriptors over domain sizes; DASH instead concatenates three sizes and lets a projection weigh them. Learning projections and pooling for hand-designed descriptors goes back to \citet{brown2011discriminative}; \citet{mukundan2019kernel} showed the value of whitening and the risk of overfitting it.
 
-\textbf{Matching and estimation.} AdaLAM \citep{cavalli2020adalam} filters correspondences by local affine consistency. Poses are estimated with RANSAC-type methods \citep{fischler1981ransac}, here PoseLib \citep{poselib} or MAGSAC++ \citep{barath2020magsacpp}.
+\textbf{Matching and estimation.} AdaLAM \citep{cavalli2020adalam} filters correspondences by local affine consistency. Poses are estimated with random sample consensus (RANSAC) methods \citep{fischler1981ransac}, here PoseLib \citep{poselib} or MAGSAC++ \citep{barath2020magsacpp}.
 
 \section{Method}
 \paragraph{Detection.} A Gaussian pyramid with three levels per octave and initial blur $\sigma_0=1$ is built. The first levels are kept at full resolution before the image is halved, to limit aliasing. At each level the scale-normalised determinant of the Hessian,
 $R=\sigma^2\sqrt{|L_{xx}L_{yy}-L_{xy}^2|}$,
-is searched for extrema over $3\times3\times3$ neighbourhoods, which are refined by quadratic interpolation. Elongated responses are rejected with an eigenvalue ratio test (ratio 10). The sign of the trace labels a blob dark or bright; saddle points (negative determinant) are optional. The strongest keypoints by $R\,\sigma^{0.25}$ are kept (default 8192).
+is searched for extrema over $3\times3\times3$ neighbourhoods, which are refined by quadratic interpolation. Elongated responses are rejected with an eigenvalue ratio test (ratio 10). The sign of the trace labels a blob dark or bright; saddle points (negative determinant) are optional and their response is multiplied by 0.7. Responses with $\sqrt{|\det|}$, scale-normalised, below 0.004 (intensities in $[0,1]$) are discarded. The strongest keypoints by $R\,\sigma^{0.25}$ are kept (default 8192).
 
 \paragraph{One rotation per pair.} Both images are first described upright. The strongest keypoints (2048 by default) receive SIFT-like dominant orientations and are matched; a 72-bin histogram of orientation differences, refined by averaging the votes within $15^\circ$ of its peak, gives the in-plane rotation between the images. The second image is then described at that angle. This assumes that one rotation explains the pair.
 
-\paragraph{Description.} For each keypoint, windows of side 8, 18 and 40 times $\sigma$ are sampled at $16\times16$ points. Each window is pooled into $4\times4$ cells of 8 orientation channels, with gradient magnitude raised to the power 0.5, followed by $L_1$ normalisation and a square root (the Hellinger map). The concatenated 384 values $h$ are projected, $d=W(h-\mu)\in\mathbb{R}^{128}$, normalised to unit length and stored as signed bytes. $W$ and $\mu$ were fitted on DASH descriptors from 2578 COCO val2017 photographs \citep{lin2014coco}.
+\paragraph{Description.} For each keypoint, windows of side 8, 18 and 40 times $\sigma$ are sampled at $16\times16$ points. Each window is pooled into $4\times4$ cells of 8 orientation channels, with gradient magnitude raised to the power 0.5, followed by $L_1$ normalisation and a square root (the Hellinger map). The concatenated 384 values $h$ are projected, $d=W(h-\mu)\in\mathbb{R}^{128}$, normalised to unit length and stored as signed bytes. $W$ and $\mu$ were fitted once, by a form of linear discriminant analysis, on 554\,723 pairs of matching raw descriptors. The pairs came from 2578 COCO val2017 photographs \citep{lin2014coco}, each matched against a copy of itself under a random perspective warp and photometric changes (blur, gamma, gain, uneven lighting, noise and JPEG compression). $\mu$ is the mean descriptor. The within-class covariance is the second moment of the differences within matching pairs, shrunk by 0.01 towards a scaled identity. After whitening with it, the 128 leading eigenvectors of the total covariance are kept, each divided by the fourth root of its eigenvalue. The repository contains the fitting function but not the script that generated the training pairs.
 
 \paragraph{Matching.} Nearest neighbours are searched only among keypoints of the same type, and only mutual ones are accepted. AdaLAM, reimplemented from the paper and the Kornia version, filters them. If fewer than 8 survive, mutual matches passing a ratio test of 0.8 are used.
 
@@ -46,7 +46,7 @@ is searched for extrema over $3\times3\times3$ neighbourhoods, which are refined
 AUC@5 is the area under the curve of relative pose error up to $5^\circ$; mAA@10px is the average share of hand-marked correspondences consistent with the estimated epipolar geometry over thresholds from 0 to 10 pixels. All numbers are multiplied by 100. Rival methods use their authors' weights.
 
 \subsection{ETH3D}
-The 17 test scenes of the ETH3D multi-view benchmark \citep{schops2017eth3d} give 1462 pairs sharing 5 to 30\% of their 3D points, turned at most $30^\circ$ against each other, at 1600 pixels on the long side. Image size, inlier threshold and, for the classical baselines, keypoint budget and ratio were chosen on 8 other scenes. The protocol was written before any test pair was scored. The inlier threshold for DASH is 0.5 pixels with 8192 keypoints and 1 pixel with 16384; the embedded and grow rows, not tuned separately, use the threshold of their budget. Scores average three match orders. ETH3D's points were found partly with SIFT features, which may favour SIFT-like detectors.
+We split the 25 high-resolution scenes of the ETH3D multi-view benchmark \citep{schops2017eth3d} ourselves, into 8 for tuning and 17 for testing (this is not the benchmark's own split). The test scenes give 1462 pairs sharing 5 to 30\% of their 3D points, turned at most $30^\circ$ against each other, at 1600 pixels on the long side. Image size, inlier threshold and, for the classical baselines, keypoint budget and ratio were chosen on the 8 tuning scenes. The protocol was written before any test pair was scored, but the test pairs were reused: four rounds of research code were scored on them, and the released package later, with options developed after the first round. The later rows are therefore not a test on fresh data. The inlier threshold for DASH is 0.5 pixels with 8192 keypoints and 1 pixel with 16384; the embedded and grow rows, not tuned separately, use the threshold of their budget. Scores average three match orders. ETH3D's points were found partly with SIFT features, which may favour SIFT-like detectors.
 
 \begin{table}[h]
 \centering
@@ -70,13 +70,36 @@ SURF & $\le$8192 & 51.2 \\
 ORB & $\le$8192 & 37.7 \\
 \bottomrule
 \end{tabular}
-\caption{ETH3D, 1462 pairs. DASH rows use the released package; other rows were measured earlier on the same pairs with the same protocol. ALIKED with 4096 and 8192 keypoints ran on a GPU.}
+\caption{ETH3D, 1462 pairs. DASH rows use the released package; other rows were measured earlier on the same pairs with the same protocol. ALIKED with 4096 and 8192 keypoints ran on a graphics processor (GPU).}
 \end{table}
 
-\paragraph{Ablation.} With the research implementation on the same pairs, upright RootSIFT with a ratio test scores 71.0; adding AdaLAM, 71.0; replacing the detector with DASH's, 80.0; replacing the descriptor, 85.3. With only 2048 keypoints DASH falls to 65.9, below ALIKED with a ratio test (75.9): it depends on large keypoint sets.
+The top row is not a demonstrated lead over ALIKED at 8192 keypoints: the difference is $+0.3$, with a 95\% bootstrap interval of $-0.8$ to $+1.7$ over pairs and $-2.4$ to $+3.2$ over whole scenes. Plain DASH with 16384 keypoints is $2.2$ below it ($-3.4$ to $-1.0$ over pairs, $-5.2$ to $+1.2$ over scenes).
+
+\paragraph{Ablation.} With the research implementation on the same pairs, upright RootSIFT with a ratio test scores 71.0; adding AdaLAM, 71.0; replacing the detector with DASH's, 80.0; replacing the descriptor, 85.3. AdaLAM and the single rotation do not raise the score on these nearly upright pairs: DASH with a ratio test in place of AdaLAM scores 85.4, and with an orientation per keypoint 85.5. With only 2048 keypoints DASH falls to 65.9, below ALIKED with a ratio test (75.9): it depends on large keypoint sets.
+
+\subsection{One rotation per pair}
+ETH3D pairs are turned at most $30^\circ$, so they cannot test this step. With the research implementation, on the 1500 pairs of MegaDepth-1500 \citep{li2018megadepth} with the second image turned at random (8192 keypoints, ratio test), one rotation per pair scores 58.4 AUC@5 against 56.7 for one orientation per keypoint, a difference of 1.7 (95\% interval 0.8 to 2.5). The estimated angle is within $15^\circ$ of the true turn on 99.3\% of pairs. MegaDepth-1500 influenced the design.
+
+\subsection{Older benchmarks}
+Table~\ref{tab:old} lists research-code results on benchmarks that informed design decisions. DASH is behind ALIKED on PhotoTourism and PragueParks, two sets of the Image Matching Challenge \citep{jin2021imc}, about level on MegaDepth-1500, and behind XFeat on ScanNet-1500 \citep{dai2017scannet}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Method & PhotoTourism & PragueParks & MegaDepth & ScanNet \\
+\midrule
+DASH & 62.6 & 63.5 & 65.5 & 16.2 \\
+ALIKED 2048 + LightGlue & 67.2 & 69.3 & 65.8 & not run \\
+XFeat 4096 + LighterGlue & 59.6 & 62.6 & 59.1 & 20.0 \\
+\bottomrule
+\end{tabular}
+\caption{AUC@5 on benchmarks that are not headline results. DASH uses 8192 keypoints (4096 on ScanNet).}
+\label{tab:old}
+\end{table}
 
 \subsection{Hard pairs}
-Table~\ref{tab:hard} uses a 200-pair sample of HardMatch \citep{nordstrom2026loma}, the 32 pairs of WxBS \citep{mishkin2015wxbs}, and 148 indoor pairs from TUM RGB-D \citep{sturm2012tum}. HardMatch and WxBS played no part in designing DASH. The TUM sequences were used in choosing some of its options, so that column is optimistic.
+Table~\ref{tab:hard} uses a 200-pair sample of HardMatch \citep{nordstrom2026loma}, the 32 pairs of WxBS \citep{mishkin2015wxbs}, and 148 indoor pairs from TUM RGB-D \citep{sturm2012tum} (colour and depth images from the Technical University of Munich). mAA@10px is not comparable with AUC@5. HardMatch and WxBS played no part in designing DASH. HardMatch comes from LoMa's authors, and LoMa's training data may share places with it; this was not checked. The TUM sequences were used in choosing some of its options, so that column is optimistic.
 
 \begin{table}[h]
 \centering
@@ -97,10 +120,12 @@ RootSIFT & 17.1 & 7.3 & 22.4 \\
 \label{tab:hard}
 \end{table}
 
-DASH fails clearly on WxBS, where changes of illumination, season and sensor dominate.
+DASH is behind LoMa on all three sets. It fails clearly on WxBS, where changes of illumination, season and sensor dominate. On HardMatch it is close to XFeat, and above it with all options on.
 
 \subsection{Small images, processor time}
-152 pairs from phone videos of everyday objects (WildRGB-D \citep{xia2024wildrgbd}) and 121 indoor pairs (TUM RGB-D) at $480\times640$ had not been used before (Table~\ref{tab:small}). The last change to the embedded preset was made after these pairs had been scored once.
+152 pairs from phone videos of everyday objects (WildRGB-D \citep{xia2024wildrgbd}) and 121 indoor pairs (TUM RGB-D) at $480\times640$ had not been used before (Table~\ref{tab:small}). The embedded preset was changed twice after these pairs had first been scored (the number of keypoints voting for the rotation, then the removal of a viewpoint correction step), so its row is weaker evidence than the rival rows.
+
+LoMa nano and micro are more accurate than DASH on both sets. They take about 8 and 14 times as long as the embedded preset.
 
 \begin{table}[h]
 \centering
@@ -114,8 +139,10 @@ DASH, embedded & 67.4 & 17.8 & 55 \\
 DASH, default & 62.8 & 14.9 & 44 \\
 LoMa pico & 60.6 & 17.7 & 257 \\
 XFeat + LighterGlue 2048 & 58.9 & 21.2 & 650 \\
+XFeat + LighterGlue 1024 & 53.5 & 18.0 & 223 \\
 SIFT & 56.7 & 5.8 & 116 \\
 XFeat (sparse, ``quick'') & 42.9 & 13.8 & 153 \\
+ORB, 8192 keypoints, exhaustive matching & 35.3 & 6.9 & 352 \\
 ORB, 1000 keypoints & 19.5 & 1.2 & 22 \\
 \bottomrule
 \end{tabular}
@@ -124,13 +151,13 @@ ORB, 1000 keypoints & 19.5 & 1.2 & 22 \\
 \end{table}
 
 \subsection{Devices}
-On a Pixel 4 (processor only) one $480\times640$ pair takes 166\,ms with the embedded preset, 347\,ms with SIFT, 502\,ms with XFeat + LighterGlue (1024 keypoints), 1426\,ms with LoMa nano and 73\,ms with ORB (1000 keypoints). On a 2-core ARM server the same order holds: 100, 168, 293, 885 and 29\,ms. On an iPhone 16, DASH takes 48\,ms on the processor, while LoMa nano takes 113\,ms through Core ML and is more accurate (64.6 and 41.7 against 54.4 and 26.7 AUC@5 on two sets of pairs). The order can therefore reverse in accuracy per unit time once a neural accelerator is available. With an earlier research version on GPUs, which used a viewpoint correction step not included in the release, DASH was faster than ALIKED + LightGlue at equal accuracy on an NVIDIA A10 (81 against 134\,ms) and slower on an A100 (87 against 67\,ms).
+On a Pixel 4 (processor only) one $480\times640$ pair takes 166\,ms with the embedded preset, 347\,ms with SIFT, 502\,ms with XFeat + LighterGlue (1024 keypoints), 1426\,ms with LoMa nano and 73\,ms with ORB (1000 keypoints). On a 2-core ARM server the same order holds: 100, 168, 293, 885 and 29\,ms. A separate iPhone 16 test used two other photo sets, phone videos of objects (152 pairs) and an industrial hall (116 pairs), and an earlier version of DASH's simplest mode. That mode took 48\,ms on the processor in one run. LoMa nano through Core ML, Apple's machine learning runtime, took 113\,ms in a second run the same day. LoMa nano was much more accurate: 64.6 against 54.4 AUC@5 on the phone videos and 41.7 against 26.7 in the hall.
 
 \section{What did not work}
-Halving the pyramid early to save time lost repeatability through aliasing. Saddle points and grid-based keypoint balancing gave no reliable gain as defaults. Training LightGlue on DASH descriptors did not help outdoors. Growing matches inside a COLMAP \citep{schonberger2016sfm} pipeline gave no reliable gain, and on two drone flights DASH beat OpenMVG's SIFT \citep{moulon2017openmvg} in only one of four time and accuracy comparisons. An earlier claim that DASH was about as accurate as ALIKED + LightGlue did not survive new benchmarks and was withdrawn.
+Halving the pyramid early to save time lost repeatability through aliasing. Saddle points and grid-based keypoint balancing gave no reliable gain as defaults. Training LightGlue on DASH descriptors did not help outdoors. Growing matches inside a COLMAP \citep{schonberger2016sfm} pipeline gave no reliable gain, and on two drone flights DASH beat OpenMVG's SIFT \citep{moulon2017openmvg} in only one of four time and accuracy comparisons.
 
 \section{Limitations}
-DASH assumes a single in-plane rotation per pair and moderate viewpoint change. It is weak under changes of illumination and sensor and on textureless surfaces. Several test sets are small, only one Android and one Apple phone were timed, rival and own systems were run by the same person, and design decisions were informed by some of the older benchmarks, which are therefore not reported as headline results here.
+DASH assumes a single in-plane rotation per pair and moderate viewpoint change. It is weak under changes of illumination and sensor and on textureless surfaces. Several test sets are small, only one Android and one Apple phone were timed, rival and own systems were run by the same person, and design decisions were informed by the older benchmarks of Table~\ref{tab:old}.
 
 \section{Availability}
 Code, per-pair results and scripts are at \url{https://github.com/amirpourshafiee/dashcv} under the MIT license (\texttt{pip install dashcv}). Benchmark images must be obtained from their owners.
