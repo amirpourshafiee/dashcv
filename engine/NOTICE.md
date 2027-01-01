@@ -25,7 +25,7 @@ redistribute anything.
 
 `checkpoints/aliked_rot5.pt` (v3) is a fine-tuned derivative of the ALIKED `aliked-n16rot` weights as
 distributed through kornia, trained with `aliked-n16` as the teacher. Treat it as derived from ALIKED (BSD-3-Clause): keep the ALIKED
-copyright notice with any redistribution. The same holds for v1 and v2 in the git history. These are research checkpoints, not an endorsement of use for anything else.
+copyright notice with any redistribution (text in `../THIRD_PARTY.md`). The same holds for v1 and v2 in the git history. These are research checkpoints, not an endorsement of use for anything else.
 
 `src/dashengine/model.npz` holds a linear projection fitted to DASH descriptors of 2,578 COCO val2017 photos. No image is included.
 `src/dashengine/model_3d.npz` was fitted on 40 MegaDepth scenes (none from MegaDepth-1500), read from the Hugging Face copy `yslan/3dscene_megadepth`. No image is included.
