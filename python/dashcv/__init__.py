@@ -17,7 +17,7 @@ import sys
 import numpy as np
 
 __all__ = ["match", "Matcher", "DashPairMatcher", "Features", "Index", "Error", "version", "build_info"]
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 
 class _Config(C.Structure):

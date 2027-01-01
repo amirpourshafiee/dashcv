@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "dashcv"
-version = "1.0.0"
+version = "1.0.1"
 description = "DASH: finds the same points in two photos, on a CPU, without a neural network"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -37,7 +37,7 @@ wheel.exclude = ["**/__pycache__"]
 cmake.define.DASHSDK_TOOLS = "OFF"
 cmake.define.DASHSDK_TESTS = "OFF"
 sdist.include = ["engine/src/dashengine/dash.metal"]
-sdist.exclude = ["apps", "experiments", "benchmark", "engine", "tests", ".github", "docs", "paper"]
+sdist.exclude = ["apps", "experiments", "benchmark", "engine", "tests", ".github", "docs", "paper", "web"]
 
 [tool.cibuildwheel]
 build = ["cp313-*"]
