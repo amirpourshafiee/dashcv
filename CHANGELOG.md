@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `dash-view`: a page in your browser that shows what DASH matches between two photos. Needs only NumPy.
+- A browser demo: DASH compiled to WebAssembly (`web/`). No change to the library.
 
 ## 1.0.0 (2026-12-30)
 
