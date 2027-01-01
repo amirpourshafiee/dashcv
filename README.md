@@ -4,7 +4,7 @@ DASH takes two photos of the same thing and returns the pixel positions that sho
 
 It uses no neural network and no graphics card. It is a C++ library with a small Python interface, and NumPy is its only Python dependency.
 
-![Matches in a brick yard](engine/docs/images/matches/brick_yard.jpg)
+![Matches in a brick yard](https://raw.githubusercontent.com/amirpourshafiee/dashcv/main/engine/docs/images/matches/brick_yard.jpg)
 
 *Five methods on one pair of photos (blue: correct, orange: wrong), drawn with the research code. Photos: [Poly Haven](https://polyhaven.com), CC0.*
 
@@ -47,14 +47,14 @@ One photo against many: `extract` each photo once, then `match_features`. To fin
 
 ## See it
 
-**[Try it in your browser](https://amirpourshafiee.github.io/dashcv/)**: nothing to install, and your photos are not uploaded. It is a few times slower there than the native library ([how it is built](web/README.md)).
+**[Try it in your browser](https://amirpourshafiee.github.io/dashcv/)**: nothing to install, and your photos are not uploaded. It is a few times slower there than the native library ([how it is built](https://github.com/amirpourshafiee/dashcv/blob/main/web/README.md)).
 
 ```bash
 dash-view                      # opens a page in your browser: drop two photos on it
 dash-view left.jpg right.jpg   # or name them
 ```
 
-Draws the matches, keypoints and movement, shows the time and the rotation found, and magnifies any match you point at. The page is served to your computer only. Until the next release, install from source for this, or run [`python/dashcv/view.py`](python/dashcv/view.py) as a script.
+Draws the matches, keypoints and movement, shows the time and the rotation found, and magnifies any match you point at. The page is served to your computer only. Until the next release, install from source for this, or run [`python/dashcv/view.py`](https://github.com/amirpourshafiee/dashcv/blob/main/python/dashcv/view.py) as a script.
 
 ## Should you use it?
 
@@ -93,18 +93,18 @@ The top two rows are level, not a lead for DASH. On harder benchmarks the pictur
 
 Time on a Pixel 4 phone, processor only, one pair of 480 x 640 photos: DASH embedded 166 ms, SIFT 347 ms, LoMa "nano" (the fastest LoMa at least as accurate) 1426 ms, ORB with 1000 points 73 ms (much less accurate).
 
-Every benchmark, how it was run and where DASH loses: **[the writeup](docs/writeup.md)**. A paper draft: [paper/dash.pdf](paper/dash.pdf).
+Every benchmark, how it was run and where DASH loses: **[the writeup](https://github.com/amirpourshafiee/dashcv/blob/main/docs/writeup.md)**. A paper draft: [paper/dash.pdf](https://github.com/amirpourshafiee/dashcv/blob/main/paper/dash.pdf).
 
 ## Also in this repository
 
 | what | where |
 |---|---|
-| C interface and C++ wrapper (`find_package(dashsdk)`, target `dashsdk::dashsdk`) | [`include/`](include/dashsdk/dashsdk.h), [building](docs/building.md), [versioning](docs/versioning.md) |
-| COLMAP plugin: `pip install "dashcv[colmap]"`, then `dash-colmap --help` | [COLMAP](docs/colmap.md) |
-| Find the best settings for your own photos: `dash-tune` | [tuning](docs/tuning.md) |
-| Android, 64-bit ARM Linux and iPhone speed tests | [device test](apps/devicetest/README.md), [speed test](apps/speedtest/README.md) |
-| Research code: training, GPU version, older benchmarks | [`engine/`](engine/README.md) |
-| Experiments, most with a pass mark written before scoring | [`experiments/`](experiments/README.md) |
+| C interface and C++ wrapper (`find_package(dashsdk)`, target `dashsdk::dashsdk`) | [`include/`](https://github.com/amirpourshafiee/dashcv/blob/main/include/dashsdk/dashsdk.h), [building](https://github.com/amirpourshafiee/dashcv/blob/main/docs/building.md), [versioning](https://github.com/amirpourshafiee/dashcv/blob/main/docs/versioning.md) |
+| COLMAP plugin: `pip install "dashcv[colmap]"`, then `dash-colmap --help` | [COLMAP](https://github.com/amirpourshafiee/dashcv/blob/main/docs/colmap.md) |
+| Find the best settings for your own photos: `dash-tune` | [tuning](https://github.com/amirpourshafiee/dashcv/blob/main/docs/tuning.md) |
+| Android, 64-bit ARM Linux and iPhone speed tests | [device test](https://github.com/amirpourshafiee/dashcv/blob/main/apps/devicetest/README.md), [speed test](https://github.com/amirpourshafiee/dashcv/blob/main/apps/speedtest/README.md) |
+| Research code: training, GPU version, older benchmarks | [`engine/`](https://github.com/amirpourshafiee/dashcv/blob/main/engine/README.md) |
+| Experiments, most with a pass mark written before scoring | [`experiments/`](https://github.com/amirpourshafiee/dashcv/blob/main/experiments/README.md) |
 
 ## Develop
 
@@ -126,4 +126,4 @@ pip install -e '.[test]' ./engine && python -m pytest
 
 ## License
 
-[MIT](LICENSE). Third-party code and the data behind the built-in model: [THIRD_PARTY.md](THIRD_PARTY.md). The test photos belong to their owners and are not included.
+[MIT](https://github.com/amirpourshafiee/dashcv/blob/main/LICENSE). Third-party code and the data behind the built-in model: [THIRD_PARTY.md](https://github.com/amirpourshafiee/dashcv/blob/main/THIRD_PARTY.md). The test photos belong to their owners and are not included.

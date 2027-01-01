@@ -17,7 +17,7 @@
 
 #define DASHSDK_VERSION_MAJOR 1
 #define DASHSDK_VERSION_MINOR 0
-#define DASHSDK_VERSION_PATCH 0
+#define DASHSDK_VERSION_PATCH 1
 
 #if defined(DASHSDK_STATIC)
 #define DASHSDK_API
@@ -104,7 +104,7 @@ typedef struct dashsdk_place { /* a photo of an index that resembles the one ask
 
 #define DASHSDK_DESCRIPTOR_BYTES_MAX 248
 
-/* "1.0.0" */
+/* "1.0.1" */
 DASHSDK_API const char* dashsdk_version(void);
 DASHSDK_API const char* dashsdk_status_text(dashsdk_status status);
 /* What this machine uses, for support requests: version, processor architecture, matching code. Safe on any processor. */

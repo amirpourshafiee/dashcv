@@ -1,9 +1,11 @@
 # Changes
 
-## Unreleased
+## 1.0.1 (2027-01-01)
 
 - `dash-view`: a page in your browser that shows what DASH matches between two photos. Needs only NumPy.
 - A browser demo: DASH compiled to WebAssembly (`web/`). No change to the library.
+- The project page on PyPI now shows the corrected result table, and its links work.
+- The matching itself is unchanged from 1.0.0.
 
 ## 1.0.0 (2026-12-30)
 
