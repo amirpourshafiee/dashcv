@@ -45,6 +45,15 @@ points_a, points_b = info["points"]         # use these: with grow, some matches
 
 One photo against many: `extract` each photo once, then `match_features`. To find which of many photos shows the same place, use `dashcv.Index`.
 
+## See it
+
+```bash
+dash-view                      # opens a page in your browser: drop two photos on it
+dash-view left.jpg right.jpg   # or name them
+```
+
+Draws the matches, keypoints and movement, shows the time and the rotation found, and magnifies any match you point at. The page is served to your computer only. Until the next release, install from source for this, or run [`python/dashcv/view.py`](python/dashcv/view.py) as a script.
+
 ## Should you use it?
 
 **Yes, if** you work on a processor alone, want something small that starts instantly, and your two photos were taken under similar light with the same kind of camera.

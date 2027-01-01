@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+- `dash-view`: a page in your browser that shows what DASH matches between two photos. Needs only NumPy.
+
 ## 1.0.0 (2026-12-30)
 
 First open-source release of the whole of DASH, under the MIT license.
