@@ -1,0 +1,32 @@
+{"kind": "time", "what": "DASH", "seconds": 209.5, "photos": 176, "keypoints": 1441792, "pairs": 972, "matched_pairs": 925, "matches": 876037, "verified_pairs": 925, "verified_matches": 738266, "direct_matches": 360}
+{"kind": "time", "what": "OpenMVG, 1600 pixels", "photos": 176, "pairs": 972, "seconds": 47.3, "steps": [42.7, 3.4, 1.1], "keypoints": 667817}
+{"kind": "time", "what": "DASH", "seconds": 205.7, "photos": 176, "keypoints": 1441792, "pairs": 972, "matched_pairs": 925, "matches": 876037, "verified_pairs": 925, "verified_matches": 738827, "direct_matches": 360}
+{"kind": "time", "what": "OpenMVG, 1600 pixels", "photos": 176, "pairs": 972, "seconds": 46.9, "steps": [42.3, 3.5, 1.1], "keypoints": 667817}
+{"kind": "time", "what": "DASH", "seconds": 247.1, "photos": 176, "keypoints": 1441792, "pairs": 972, "matched_pairs": 925, "matches": 876037, "verified_pairs": 925, "verified_matches": 738555, "direct_matches": 360}
+{"kind": "time", "what": "OpenMVG, 1600 pixels", "photos": 176, "pairs": 972, "seconds": 66.5, "steps": [60.3, 4.7, 1.5], "keypoints": 667817}
+{"kind": "time", "what": "OpenMVG, full photos", "photos": 176, "pairs": 972, "seconds": 1198.1, "steps": [635.0, 555.9, 7.2], "keypoints": 11422921}
+{"kind": "matches", "what": "OpenMVG, 1600 pixels", "pairs": 825, "after_openmvg_filter": 109482, "after_colmap_check": 102183}
+{"kind": "map", "mapper": "OpenMVG", "what": "OpenMVG, 1600 pixels", "placed": 176, "of": 176, "position_m": 0.3974543557930202, "seconds": 56}
+{"kind": "map", "mapper": "COLMAP", "what": "OpenMVG, 1600 pixels", "seed": 0, "placed": 176, "of": 176, "points": 14280, "track": 3.9, "position_m": 0.08858713744275885, "seconds": 59}
+{"kind": "map", "mapper": "COLMAP", "what": "OpenMVG, 1600 pixels", "seed": 1, "placed": 176, "of": 176, "points": 14284, "track": 3.9, "position_m": 0.08855707626353151, "seconds": 59}
+{"kind": "map", "mapper": "COLMAP", "what": "OpenMVG, 1600 pixels", "seed": 2, "placed": 176, "of": 176, "points": 14287, "track": 3.9, "position_m": 0.08844083253491465, "seconds": 61}
+{"kind": "matches", "what": "OpenMVG, full photos", "pairs": 899, "after_openmvg_filter": 868084, "after_colmap_check": 867177}
+{"kind": "map", "mapper": "OpenMVG", "what": "OpenMVG, full photos", "placed": 176, "of": 176, "position_m": 0.3470560353706973, "seconds": 840}
+{"kind": "map", "mapper": "COLMAP", "what": "OpenMVG, full photos", "seed": 0, "placed": 176, "of": 176, "points": 111568, "track": 4.35, "position_m": 0.07009018163246125, "seconds": 248}
+{"kind": "map", "mapper": "COLMAP", "what": "OpenMVG, full photos", "seed": 1, "placed": 176, "of": 176, "points": 111565, "track": 4.35, "position_m": 0.07018405252632128, "seconds": 251}
+{"kind": "map", "mapper": "COLMAP", "what": "OpenMVG, full photos", "seed": 2, "placed": 176, "of": 176, "points": 111571, "track": 4.35, "position_m": 0.06911199770341674, "seconds": 261}
+{"kind": "map", "mapper": "OpenMVG", "what": "DASH", "placed": 176, "of": 176, "position_m": 0.36419635731707567, "seconds": 259}
+{"kind": "map", "mapper": "COLMAP", "what": "DASH", "seed": 0, "placed": 176, "of": 176, "points": 105996, "track": 3.9, "position_m": 0.08073694125408527, "seconds": 258}
+{"kind": "map", "mapper": "COLMAP", "what": "DASH", "seed": 1, "placed": 176, "of": 176, "points": 105986, "track": 3.9, "position_m": 0.08074779462409254, "seconds": 254}
+{"kind": "map", "mapper": "COLMAP", "what": "DASH", "seed": 2, "placed": 176, "of": 176, "points": 106018, "track": 3.9, "position_m": 0.08077296168628915, "seconds": 260}
+{"kind": "time", "what": "DASH, 3800 points", "seconds": 175.0, "photos": 176, "keypoints": 668800, "pairs": 972, "matched_pairs": 905, "matches": 368342, "verified_pairs": 905, "verified_matches": 300461, "direct_matches": 399}
+{"kind": "time", "what": "OpenMVG, half size", "seconds": 129.0, "steps": [112.7, 14.5, 1.8]}
+{"kind": "map", "mapper": "COLMAP", "what": "DASH, 3800 points", "seed": 0, "placed": 176, "of": 176, "points": 46309, "track": 3.64, "position_m": 0.09626852256994609, "seconds": 115}
+{"kind": "map", "mapper": "COLMAP", "what": "DASH, 3800 points", "seed": 1, "placed": 176, "of": 176, "points": 46121, "track": 3.65, "position_m": 0.09415196252241198, "seconds": 117}
+{"kind": "map", "mapper": "COLMAP", "what": "DASH, 3800 points", "seed": 2, "placed": 176, "of": 176, "points": 46153, "track": 3.65, "position_m": 0.09415189058363471, "seconds": 119}
+{"kind": "matches", "what": "OpenMVG, half size", "pairs": 881, "after_openmvg_filter": 237383, "after_colmap_check": 232736}
+{"kind": "map", "mapper": "COLMAP", "what": "OpenMVG, half size", "seed": 0, "placed": 176, "of": 176, "points": 29594, "track": 4.34, "position_m": 0.07644496389387204, "seconds": 85}
+{"kind": "map", "mapper": "COLMAP", "what": "OpenMVG, half size", "seed": 1, "placed": 176, "of": 176, "points": 29624, "track": 4.34, "position_m": 0.07538072380438433, "seconds": 86}
+{"kind": "map", "mapper": "COLMAP", "what": "OpenMVG, half size", "seed": 2, "placed": 176, "of": 176, "points": 29598, "track": 4.34, "position_m": 0.07650894856758611, "seconds": 86}
+{"kind": "time", "what": "reading and shrinking to 1600", "seconds": 29.0}
+{"kind": "time", "what": "reading and shrinking to 2736", "seconds": 30.1}

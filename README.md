@@ -1,77 +1,115 @@
-# DASH: fast image matching without a neural network
+# DASH: find the same points in two photos, on a CPU
 
-[![tests](https://github.com/amirpourshafiee/dashcv/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/amirpourshafiee/dashcv/actions/workflows/tests.yml)
+DASH takes two photos of the same thing and returns the pixel positions that show the same physical points. That is the first step of 3D reconstruction, camera tracking and image alignment.
 
-DASH finds the same points in two photos. It runs on a CPU, in C++, and needs nothing but NumPy.
+It uses no neural network and no graphics card. It is a C++ library with a small Python interface, and NumPy is its only Python dependency.
+
+![Matches in a brick yard](engine/docs/images/matches/brick_yard.jpg)
+
+*Five methods on one pair of photos (blue: correct, orange: wrong), drawn with the research code. Photos: [Poly Haven](https://polyhaven.com), CC0.*
+
+## Install
 
 ```bash
-pip install git+https://github.com/amirpourshafiee/dashcv
+pip install dashcv
 ```
+
+Or straight from the source: `pip install git+https://github.com/amirpourshafiee/dashcv` (needs a C++17 compiler).
+
+Runs on Linux, macOS and Windows, on x86-64 with AVX2 (about 2013 or newer) or 64-bit ARM.
+
+## Use
 
 ```python
-from dashcv import DashPairMatcher
+import cv2
+import dashcv
 
-points_a, points_b, info = DashPairMatcher(consistent=True).match(photo_a, photo_b)   # grayscale uint8 arrays; any in-plane rotation
+a = cv2.imread("left.jpg", cv2.IMREAD_GRAYSCALE)   # any 2-D array of 8-bit gray values works; OpenCV is not required
+b = cv2.imread("right.jpg", cv2.IMREAD_GRAYSCALE)
+
+points_a, points_b = dashcv.match(a, b)            # two n x 2 arrays: points_a[i] and points_b[i] are the same point
 ```
 
-- **Upright photos:** `match(..., angle=0)` skips the search for the rotation.
-- **More accurate, slower:** `DashPairMatcher(16384, consistent=True)` uses twice the keypoints.
-- **One photo:** `DASH(8192).detect_and_compute(photo)` returns keypoints, their kind and 8-bit descriptors. `match` compares two sets of them.
-- **Requirements:** Linux or macOS, Python 3.10 or newer, and a C++17 compiler (macOS: `xcode-select --install`; Debian or Ubuntu: `apt install g++`).
-  Without a compiler, or on Windows (not tested there), set `DASHCV_NATIVE=0` before installing. That gives the Python version, about 12 times slower.
+The second photo may be turned by any angle. Pixel (0, 0) is the centre of the top left pixel.
 
-`dash` is another project on the Python package index, hence the name `dashcv`.
+Matching many pairs? Make one `Matcher` and reuse it:
+
+```python
+m = dashcv.Matcher()                        # balanced default
+m = dashcv.Matcher(preset="embedded")       # tuned for small photos on processors without a graphics or neural chip
+m = dashcv.Matcher(grow=1, saddles=1, max_keypoints=16384)   # more and more exact matches, more time
+
+features_a, features_b, pairs, info = m.match(a, b)
+points_a, points_b = info["points"]         # use these: with grow, some matches are not keypoints
+```
+
+One photo against many: `extract` each photo once, then `match_features`. To find which of many photos shows the same place, use `dashcv.Index`.
+
+## Should you use it?
+
+**Yes, if** you work on a processor alone, want something small that starts instantly, and your two photos were taken under similar light with the same kind of camera.
+
+**No, if** the photos differ a lot in light, season or sensor, or show plain walls and floors. Neural matchers such as [LoMa](https://github.com/davnords/LoMa) are far more accurate there, and with a graphics or neural chip they are also fast.
 
 ## How good is it?
 
-Relative camera pose on 1462 photo pairs from 17 ETH3D scenes that played no part in DASH's design. AUC@5 is the area under the pose-error curve up to 5 degrees; higher is better.
+Camera pose accuracy on 1462 photo pairs from 17 [ETH3D](https://www.eth3d.net) scenes that played no part in the design. AUC@5 is the area under the pose error curve up to 5 degrees; higher is better.
 
-| method | AUC@5 | time per pair, 2 CPU cores |
+| method | AUC@5 |
+|---|---|
+| ALIKED + LightGlue, 2048 keypoints | 86.2 |
+| DASH**, 16384 keypoints | 87.2 |
+| DASH** (8192 keypoints) | 85.2 |
+| DSP-SIFT (COLMAP) | 79.8 |
+| RootSIFT (OpenCV) | 77.5 |
+| XFeat + LighterGlue, 4096 keypoints | 73.0 |
+| AKAZE (OpenCV) | 56.5 |
+| SURF (OpenCV) | 51.2 |
+| ORB (OpenCV) | 37.7 |
+
+On harder benchmarks the picture changes. Higher is better:
+
+| method | HardMatch | WxBS |
 |---|---|---|
-| **DASH**, 16384 keypoints | 87.3 | 0.27 s |
-| ALIKED + LightGlue, 2048 keypoints | 86.2 | 8.4 s |
-| **DASH** (8192 keypoints) | 84.9 | 0.18 s |
-| DSP-SIFT (COLMAP) | 79.8 | 4.9 s |
-| RootSIFT (OpenCV) | 77.5 | 0.67 s |
-| XFeat + LighterGlue, 4096 keypoints | 73.0 | 1.7 s |
-| AKAZE (OpenCV) | 56.5 | 0.90 s |
-| SURF (OpenCV) | 51.2 | 2.0 s |
-| ORB (OpenCV) | 37.7 | 0.30 s |
+| LoMa-B | 53.2 | 68.8 |
+| ALIKED + LightGlue | 33.3 | 36.0 |
+| XFeat + LighterGlue | 27.0 | 28.6 |
+| DASH | 25.0 | 10.3 |
+| RootSIFT | 17.1 | 7.3 |
 
-DASH is run with `consistent=True`. Times leave out pose estimation. Those of ALIKED, DSP-SIFT and XFeat come from separate runs on the same kind of machine; how they compare: [`benchmark/README.md`](benchmark/README.md#times).
-DASH is C++ written for CPUs, while ALIKED and XFeat run in PyTorch.
-The error of every pair is in [`benchmark/eth3d_errors.json`](benchmark/eth3d_errors.json), and `python benchmark/scores.py` computes the accuracy column from it. How the test was set up: [`benchmark/README.md`](benchmark/README.md).
+Time on a Pixel 4 phone, processor only, one pair of 480 x 640 photos: DASH embedded 166 ms, SIFT 347 ms, LoMa "nano" (the fastest LoMa at least as accurate) 1426 ms, ORB with 1000 points 73 ms (much less accurate).
 
-**Where DASH is not the best choice**
+Every benchmark, how it was run and where DASH loses: **[the writeup](docs/writeup.md)**. A paper draft: [paper/dash.pdf](paper/dash.pdf).
 
-- **ALIKED + LightGlue with more keypoints is more accurate:** 88.5 with 4096 and 89.4 with 8192, on a GPU.
-- **Few keypoints:** with 2048, DASH scores 65.9, below ALIKED with a plain ratio test (75.9).
-- **A fast GPU:** neural methods lose most of their time disadvantage there.
-- **Indoors:** on ScanNet-1500, XFeat with LighterGlue is better (20.0 against 16.2).
-- **OpenCV's MAGSAC++ as the pose estimator:** ALIKED + LightGlue is ahead on MegaDepth-1500 (63.1 against 61.0).
+## Also in this repository
 
-## How it works
+| what | where |
+|---|---|
+| C interface and C++ wrapper (`find_package(dashsdk)`, target `dashsdk::dashsdk`) | [`include/`](include/dashsdk/dashsdk.h), [building](docs/building.md), [versioning](docs/versioning.md) |
+| COLMAP plugin: `pip install "dashcv[colmap]"`, then `dash-colmap --help` | [COLMAP](docs/colmap.md) |
+| Find the best settings for your own photos: `dash-tune` | [tuning](docs/tuning.md) |
+| Android, 64-bit ARM Linux and iPhone speed tests | [device test](apps/devicetest/README.md), [speed test](apps/speedtest/README.md) |
+| Research code: training, GPU version, older benchmarks | [`engine/`](engine/README.md) |
+| Experiments, most with a pass mark written before scoring | [`experiments/`](experiments/README.md) |
 
-1. **Detector:** extrema of the determinant of the Hessian over scale, on a pyramid that is halved only once no detail is lost.
-2. **Descriptor:** gradients around a keypoint are pooled over three patch sizes, on square and polar grids, and a linear projection fitted once turns them into 128 8-bit numbers.
-3. **Rotation:** found once per photo pair by voting, so that keypoints need no orientation of their own.
-4. **Matching:** dark blobs are compared with dark ones and bright with bright. With `consistent=True`, AdaLAM keeps the matches that agree with their neighbours.
-
-The ideas behind it: Lindeberg (scale selection, det-Hessian), DSP-SIFT (Dong and Soatto), whitened descriptors (Mukundan et al.) and AdaLAM (Cavalli et al.).
-
-## DASH SDK
-
-A commercial version is in development. It adds correction for strong changes of viewpoint, match growing, an NVIDIA and Apple GPU version, a faster CPU mode and a model trained on 3D scenes. On the test above its most accurate
-setting scores 91.6 in 0.65 s (scored on a GPU, timed on 2 CPU cores). It is not part of this repository. To ask about it, contact [@amirpourshafiee](https://github.com/amirpourshafiee).
-
-## Development
+## Develop
 
 ```bash
-pip install pybind11 pytest opencv-python-headless && bash scripts/build_native.sh && python -m pytest -q
+cmake --preset native && cmake --build build/native && ctest --test-dir build/native
+pip install -e '.[test]' ./engine && python -m pytest
 ```
 
-GitHub runs the tests on Linux x86, Linux ARM and an Apple silicon Mac, with and without the C++ core. Releases to PyPI: [`docs/releasing.md`](docs/releasing.md).
+## Cite
+
+```bibtex
+@misc{pourshafiee2026dash,
+  author = {Amir Pourshafiee},
+  title  = {DASH: A Classical Local Feature for CPUs, and an Account of Where It Loses},
+  year   = {2026},
+  url    = {https://github.com/amirpourshafiee/dashcv}
+}
+```
 
 ## License
 
-MIT (`LICENSE`). Third-party parts and the data behind the model: [`NOTICE.md`](NOTICE.md).
+[MIT](LICENSE). Third-party code and the data behind the built-in model: [THIRD_PARTY.md](THIRD_PARTY.md). The test photos belong to their owners and are not included.

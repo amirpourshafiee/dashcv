@@ -1,46 +1,57 @@
 [build-system]
-requires = ["setuptools>=77", "pybind11>=2.13"]
-build-backend = "setuptools.build_meta"
+requires = ["scikit-build-core>=0.10"]
+build-backend = "scikit_build_core.build"
 
 [project]
 name = "dashcv"
-description = "DASH: a fast local image feature and matcher that needs no neural network (C++ with a Python fallback)"
-readme = "docs/pypi.md"
+version = "1.0.0"
+description = "DASH: finds the same points in two photos, on a CPU, without a neural network"
+readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
-license-files = ["LICENSE", "NOTICE.md", "native/LICENSES.txt"]
+license-files = ["LICENSE", "THIRD_PARTY.md", "core/LICENSE.dashcv"]
 authors = [{name = "Amir Pourshafiee"}]
-keywords = ["computer vision", "local features", "image matching", "SIFT", "structure from motion"]
-classifiers = ["Development Status :: 4 - Beta", "Intended Audience :: Developers", "Intended Audience :: Science/Research",
-               "Programming Language :: Python :: 3", "Programming Language :: C++", "Operating System :: POSIX :: Linux", "Operating System :: MacOS",
-               "Topic :: Scientific/Engineering :: Image Recognition"]
+keywords = ["computer vision", "local features", "image matching", "SIFT", "structure from motion", "robotics"]
+classifiers = ["Development Status :: 4 - Beta", "Intended Audience :: Developers", "Intended Audience :: Science/Research", "Programming Language :: Python :: 3", "Programming Language :: C++",
+               "Operating System :: POSIX :: Linux", "Operating System :: MacOS", "Operating System :: Microsoft :: Windows", "Topic :: Scientific/Engineering :: Image Recognition"]
 dependencies = ["numpy>=1.23"]
-dynamic = ["version"]
+
+[project.optional-dependencies]
+colmap = ["pycolmap>=4.2"]
+test = ["pytest", "pycolmap==4.2.1; platform_machine != 'aarch64'"]
 
 [project.urls]
 Source = "https://github.com/amirpourshafiee/dashcv"
-Changes = "https://github.com/amirpourshafiee/dashcv/blob/main/CHANGELOG.md"
 Issues = "https://github.com/amirpourshafiee/dashcv/issues"
 
-[tool.setuptools]
-package-dir = {"" = "src"}
-packages = ["dashcv"]
-include-package-data = false
+[project.scripts]
+dash-colmap = "dash_colmap.__main__:main"
+dash-tune = "dash_tune.__main__:main"
 
-[tool.setuptools.dynamic]
-version = {attr = "dashcv.__version__"}
-
-[tool.setuptools.package-data]
-dashcv = ["model.npz"]
+[tool.scikit-build]
+cmake.version = ">=3.20"
+wheel.py-api = "py3"  # the library is loaded with ctypes: one wheel serves every Python version
+wheel.packages = ["python/dashcv", "plugins/colmap/dash_colmap", "tuning/dash_tune"]
+wheel.exclude = ["**/__pycache__"]
+cmake.define.DASHSDK_TOOLS = "OFF"
+cmake.define.DASHSDK_TESTS = "OFF"
+sdist.include = ["engine/src/dashengine/dash.metal"]
+sdist.exclude = ["apps", "experiments", "benchmark", "engine", "tests", ".github", "docs", "paper"]
 
 [tool.cibuildwheel]
-build = ["cp310-*", "cp311-*", "cp312-*", "cp313-*", "cp314-*"]
+build = ["cp313-*"]
 skip = ["*-musllinux_*"]
 archs = ["native"]
 manylinux-x86_64-image = "manylinux_2_28"
 manylinux-aarch64-image = "manylinux_2_28"
-# in a clean environment, so with NumPy alone
 test-command = "python {project}/scripts/check_install.py"
 
 [tool.cibuildwheel.macos]
 environment = {MACOSX_DEPLOYMENT_TARGET = "11.0"}
+
+[tool.cibuildwheel.windows]
+environment = {CC = "clang-cl", CXX = "clang-cl", CMAKE_GENERATOR = "Ninja"}
+
+[tool.pytest.ini_options]
+pythonpath = ["python", "plugins/colmap", "tuning", "tests"]
+testpaths = ["tests"]

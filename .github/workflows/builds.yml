@@ -1,0 +1,127 @@
+# Builds and tests on every system.
+name: builds
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: builds-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: linux-x64, os: ubuntu-24.04}
+          - {name: linux-arm64, os: ubuntu-24.04-arm}
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ninja-build qemu-user-static
+      - run: cmake --preset native && cmake --build build/native && ctest --test-dir build/native --output-on-failure
+      - name: Exports only the C interface
+        run: test -z "$(nm -D --defined-only build/native/libdashsdk.so | awk '{print $3}' | grep -v '^dashsdk_')"
+      - name: An old processor gets an error, not a crash
+        if: matrix.name == 'linux-x64'
+        run: |
+          qemu-x86_64-static -cpu Nehalem build/native/dashsdk info | grep UNSUPPORTED
+          qemu-x86_64-static -cpu Nehalem build/native/dashsdk selftest 2>&1 | grep "no AVX2"
+      - name: Memory and undefined behaviour checks
+        run: |  # small photos on ARM: the translated AVX2 code runs very slowly under these checks
+          cmake --preset sanitize && cmake --build build/sanitize
+          timeout 600 build/sanitize/dashsdk_test ${{ matrix.name == 'linux-arm64' && '--quick' || '' }}
+      - name: A separate project can use the package
+        run: |
+          cmake --install build/native --prefix "$RUNNER_TEMP/sdk"
+          cmake -S examples -B "$RUNNER_TEMP/example" -G Ninja -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/sdk" && cmake --build "$RUNNER_TEMP/example" && "$RUNNER_TEMP/example/example"
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - name: Python, COLMAP and tuning tests (pycolmap has no Linux ARM package; its tests are skipped there)
+        run: |
+          pip install -q pytest numpy ./engine  # to check that the library gives the same matches
+          if [ "${{ matrix.name }}" = linux-x64 ]; then pip install -q pycolmap==4.2.1; fi
+          python -m pytest -q -rs
+      - run: cpack --config build/native/CPackConfig.cmake -B out
+      - uses: actions/upload-artifact@v6
+        with: {name: "${{ matrix.name }}", path: out/*.tar.gz}
+
+  windows:
+    name: windows-x64
+    runs-on: windows-2022  # windows-latest had headers newer than its Clang in December 2026
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - name: Build and test
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath`) do (
+            call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+            if exist "%%i\VC\Tools\Llvm\x64\bin\clang-cl.exe" set "VSCLANG=%%i\VC\Tools\Llvm\x64\bin"
+          )
+          rem Visual Studio's own Clang: a separate one can be too old for its headers
+          if defined VSCLANG set "PATH=%VSCLANG%;%PATH%"
+          where clang-cl & clang-cl --version
+          cmake --preset windows-x64 || exit /b 1
+          cmake --build build/windows-x64 || exit /b 1
+          ctest --test-dir build/windows-x64 --output-on-failure || exit /b 1
+          build\windows-x64\dashsdk.exe selftest || exit /b 1
+          cmake --install build/windows-x64 --prefix sdk || exit /b 1
+          echo A separate project, built with Microsoft's own compiler
+          cmake -S examples -B example -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=cl -DCMAKE_PREFIX_PATH=%CD%/sdk || exit /b 1
+          cmake --build example || exit /b 1
+          copy sdk\bin\dashsdk.dll example || exit /b 1
+          example\example.exe || exit /b 1
+          cpack --config build/windows-x64/CPackConfig.cmake -B out || exit /b 1
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q pytest numpy pycolmap==4.2.1 && python -m pytest -q -rs
+      - uses: actions/upload-artifact@v6
+        with: {name: windows-x64, path: out/*.zip}
+
+  cross:
+    name: android and embedded
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ninja-build qemu-user-static g++-aarch64-linux-gnu
+      - name: Android NDK r27c
+        run: |
+          curl -sSfo ndk.zip https://dl.google.com/android/repository/android-ndk-r27c-linux.zip
+          unzip -q ndk.zip -d "$RUNNER_TEMP" && rm ndk.zip && echo "ANDROID_NDK_ROOT=$RUNNER_TEMP/android-ndk-r27c" >> "$GITHUB_ENV"
+      - name: Build
+        run: for p in android-arm64 android-x64 android-arm64-static embedded-arm64; do cmake --preset $p && cmake --build build/$p || exit 1; done
+      - name: Android tests in the emulator
+        run: qemu-aarch64-static build/android-arm64-static/dashsdk_test --quick
+      - name: Embedded tests in the emulator
+        run: ctest --test-dir build/embedded-arm64 --output-on-failure
+      - run: |
+          for p in android-arm64 android-x64 embedded-arm64; do cpack --config build/$p/CPackConfig.cmake -B out/$p || exit 1; done
+      - uses: actions/upload-artifact@v6
+        with: {name: android-and-embedded, path: out/*/*.tar.gz}
+
+  mac:
+    name: macos-arm64
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - run: brew list ninja >/dev/null 2>&1 || brew install -q ninja
+      - run: cmake --preset native && cmake --build build/native && ctest --test-dir build/native --output-on-failure
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q pytest numpy pycolmap==4.2.1 ./engine && python -m pytest -q -rs
+      - run: cpack --config build/native/CPackConfig.cmake -B out
+      - uses: actions/upload-artifact@v6
+        with: {name: macos-arm64, path: out/*.tar.gz}

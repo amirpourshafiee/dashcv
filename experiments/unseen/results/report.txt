@@ -1,0 +1,36 @@
+
+HardMatch: 200 pairs, mAA@10px
+  LoMa-B                  53.2   pairs above 50:  64%    20.05 s   minus DASH +26.6 [+22.1, +31.2], 82 times DASH's time
+  ALIKED + LightGlue      33.3   pairs above 50:  37%     7.40 s   minus DASH  +6.7 [+2.7, +10.7], 30 times DASH's time
+  DASH, everything on     31.6   pairs above 50:  36%     0.44 s   minus DASH  +5.0 [+3.0, +7.2], 2 times DASH's time
+  XFeat + LighterGlue     27.0   pairs above 50:  30%     1.97 s   minus DASH  +0.4 [-2.9, +4.0], 8 times DASH's time
+  DASH                    26.6   pairs above 50:  28%     0.24 s
+  SIFT                    17.1   pairs above 50:  14%     0.83 s   minus DASH  -9.4 [-12.6, -6.4], 3 times DASH's time
+
+WxBS: 32 pairs, mAA@10px
+  LoMa-B                  68.8   pairs above 50:  91%    18.80 s   minus DASH +58.6 [+48.9, +67.5], 105 times DASH's time
+  RoMa v2                 65.2   pairs above 50:  78%    69.32 s   minus DASH +54.9 [+45.2, +63.7], 388 times DASH's time
+  LoMa-B64, 2048 points   59.3   pairs above 50:  75%    13.38 s   minus DASH +49.1 [+38.8, +59.1], 75 times DASH's time
+  ALIKED + LightGlue      36.0   pairs above 50:  41%     3.91 s   minus DASH +25.7 [+15.9, +35.2], 22 times DASH's time
+  XFeat + LighterGlue     28.6   pairs above 50:  28%     1.53 s   minus DASH +18.4 [+9.8, +28.2], 9 times DASH's time
+  DASH, everything on     11.9   pairs above 50:   6%     0.28 s   minus DASH  +1.6 [-0.9, +4.6], 2 times DASH's time
+  DASH                    10.3   pairs above 50:   6%     0.18 s
+  SIFT                     7.3   pairs above 50:   3%     0.35 s   minus DASH  -3.0 [-6.6, +0.1], 2 times DASH's time
+
+TUM: 148 pairs, AUC@5
+  LoMa-B                  71.0   AUC@10  85.2  within 5 degrees  99%  limit 2    19.83 s   minus DASH +34.3 [+28.2, +40.2], 138 times DASH's time
+  LoMa-B64, 2048 points   62.7   AUC@10  78.9  within 5 degrees  93%  limit 2    12.27 s   minus DASH +26.0 [+20.3, +31.7], 85 times DASH's time
+  DASH, everything on     43.9   AUC@10  55.9  within 5 degrees  66%  limit 1     0.21 s   minus DASH  +7.2 [+3.4, +11.1], 1 times DASH's time
+  DASH                    36.7   AUC@10  47.8  within 5 degrees  55%  limit 2     0.14 s
+  ALIKED + LightGlue      35.7   AUC@10  48.4  within 5 degrees  56%  limit 2     1.51 s   minus DASH  -1.0 [-5.7, +3.6], 10 times DASH's time
+  XFeat + LighterGlue     29.7   AUC@10  42.3  within 5 degrees  50%  limit 4     1.53 s   minus DASH  -7.0 [-12.2, -1.8], 11 times DASH's time
+  SIFT                    22.4   AUC@10  29.7  within 5 degrees  34%  limit 2     0.17 s   minus DASH -14.3 [-19.5, -9.6], 1 times DASH's time
+
+HardMatch, first 60: 60 pairs, mAA@10px
+  LoMa-B                  46.9   pairs above 50:  57%    19.81 s   minus DASH +19.5 [+12.0, +27.4], 82 times DASH's time
+  RoMa v2                 45.7   pairs above 50:  53%    83.30 s   minus DASH +18.3 [+9.9, +26.6], 346 times DASH's time
+  DASH, everything on     30.7   pairs above 50:  37%     0.44 s   minus DASH  +3.3 [+0.2, +7.4], 2 times DASH's time
+  DASH                    27.4   pairs above 50:  33%     0.24 s
+  ALIKED + LightGlue      27.1   pairs above 50:  33%     6.94 s   minus DASH  -0.2 [-7.6, +6.9], 29 times DASH's time
+  XFeat + LighterGlue     25.6   pairs above 50:  27%     1.94 s   minus DASH  -1.7 [-7.8, +4.5], 8 times DASH's time
+  SIFT                    17.8   pairs above 50:  17%     0.86 s   minus DASH  -9.5 [-14.7, -5.0], 4 times DASH's time

@@ -1,41 +1,51 @@
-"""The last check before an upload to PyPI, which cannot be undone."""
+"""The check that runs before anything is uploaded to PyPI, and the command line tools without their optional packages."""
+import builtins
 import importlib.util
-from pathlib import Path
+import pathlib
+import sys
 
-import pytest
-
-ROOT = Path(__file__).parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("check_release", ROOT / "scripts/check_release.py")
 R = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(R)
-TAGS = ("manylinux_2_27_x86_64.manylinux_2_28_x86_64", "manylinux_2_26_aarch64.manylinux_2_28_aarch64", "macosx_11_0_arm64")
-FILES = ["dashcv-1.2.0.tar.gz"] + [f"dashcv-1.2.0-cp{p}-cp{p}-{t}.whl" for p in R.PYTHONS for t in TAGS]
-LOG = "# Changes\n\n## 1.2.0\n\nNew.\n"
+
+GOOD = ["dashcv-1.0.0.tar.gz", *(f"dashcv-1.0.0-py3-none-{p}.whl" for p in ("manylinux_2_27_x86_64.manylinux_2_28_x86_64", "manylinux_2_28_aarch64", "macosx_11_0_arm64", "win_amd64"))]
+LOG = "## 1.0.0 (2026-12-30)\n"
 
 
-def test_a_complete_set_passes():
-    assert R.problems(FILES, "1.2.0", "v1.2.0", LOG) == [] == R.problems(FILES, "1.2.0", None, LOG)
+def test_a_complete_release_passes():
+    assert R.problems(GOOD, "1.0.0", "v1.0.0", LOG) == []
 
 
-@pytest.mark.parametrize("files, tag, log, word", [
-    (FILES, "1.2.0", LOG, "tag"), (FILES, "v1.2.1", LOG, "tag"), (FILES, "v1.2.0", "## 1.2\n## 11.2.0\n", "CHANGELOG"), (FILES[1:], "v1.2.0", LOG, "source package"),
-    (FILES[:-1], "v1.2.0", LOG, "Python 3.14 on Apple"), (FILES + ["notes.txt"], "v1.2.0", LOG, "unexpected"), (FILES + ["dashcv-1.2.0-py3-none-any.whl"], "v1.2.0", LOG, "unexpected"),
-    ([f.replace("1.2.0", "1.1.0") for f in FILES], "v1.2.0", LOG, "0 files")])
-def test_anything_else_is_refused(files, tag, log, word):
-    assert any(word in p for p in R.problems(files, "1.2.0", tag, log))
+def test_each_mistake_is_named():
+    assert any("Windows" in p for p in R.problems(GOOD[:-1], "1.0.0", changelog=LOG))
+    assert any("unexpected" in p for p in R.problems(GOOD + ["dashcv-1.0.0-py3-none-linux_x86_64.whl"], "1.0.0", changelog=LOG))
+    assert any("tag" in p for p in R.problems(GOOD, "1.0.0", "v0.9", LOG))
+    assert any("CHANGELOG" in p for p in R.problems(GOOD, "1.0.0", changelog=""))
 
 
-def test_this_version_has_a_changelog_entry():
-    assert not [p for p in R.problems([], R.version(), None, (ROOT / "CHANGELOG.md").read_text()) if "CHANGELOG" in p]
+def test_the_versions_agree():
+    v = R.version()
+    assert f'version = "{v}"' in (ROOT / "pyproject.toml").read_text()
 
 
-def test_the_checked_pythons_are_the_built_ones():
-    built = (ROOT / "pyproject.toml").read_text()
-    assert all(f'"cp{p}-*"' in built for p in R.PYTHONS) and built.count('-*"') == len(R.PYTHONS) + 0
+def test_the_tuner_says_what_to_install(monkeypatch, capsys):
+    real = builtins.__import__
+
+    def without_pycolmap(name, *a, **k):
+        if name == "pycolmap":
+            raise ImportError(name)
+        return real(name, *a, **k)
+
+    for m in [m for m in sys.modules if m == "pycolmap" or m.startswith("dash_tune")]:
+        monkeypatch.delitem(sys.modules, m)
+    monkeypatch.setattr(builtins, "__import__", without_pycolmap)
+    from dash_tune.__main__ import main
+
+    assert main(["--images", "x", "--reference", "y"]) == 1
+    assert "dashcv[colmap]" in capsys.readouterr().err
 
 
-def test_the_pypi_page_has_no_relative_links():
-    import re
-
-    links = re.findall(r"\]\((.+?)\)", (ROOT / "docs/pypi.md").read_text())
-    assert links and all(x.startswith("https://") for x in links)
+def test_the_example_asks_for_this_version():
+    major_minor = R.version().rsplit(".", 1)[0]
+    assert f"find_package(dashsdk {major_minor} REQUIRED)" in (ROOT / "examples/CMakeLists.txt").read_text()

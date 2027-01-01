@@ -1,0 +1,36 @@
+name: DashSpeedTest
+options: {bundleIdPrefix: io.github.dashcv, deploymentTarget: {iOS: "17.0"}}
+targets:
+  DashSpeedTest:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - {path: Data, type: folder}
+    dependencies:
+      - {framework: onnxruntime.xcframework, embed: false}
+      - {sdk: CoreML.framework}
+      - {sdk: Metal.framework}
+      - {sdk: Accelerate.framework}
+      - {sdk: Network.framework}
+      - {sdk: SystemConfiguration.framework}
+      - {sdk: libsqlite3.tbd}
+      - {sdk: libz.tbd}
+      - {framework: dashsdk.xcframework, embed: false}
+    settings:
+      base:
+        SWIFT_OBJC_BRIDGING_HEADER: App/Bridge.h
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: DASH speed
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CLANG_CXX_LANGUAGE_STANDARD: c++20
+        CODE_SIGN_STYLE: Automatic
+        OTHER_LDFLAGS: [-lc++]
+        GCC_PREPROCESSOR_DEFINITIONS: [DASHSDK_STATIC=1]
+        MARKETING_VERSION: "4.0"
+        CURRENT_PROJECT_VERSION: "4"
+schemes:
+  DashSpeedTest:
+    build: {targets: {DashSpeedTest: all}}
+    run: {config: Release}

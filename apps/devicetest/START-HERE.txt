@@ -1,0 +1,7 @@
+DASH device test
+
+1. Android phone: turn on USB debugging, connect the phone, then on the computer run:   bash run-android.sh --quick && bash run-android.sh
+2. 64-bit ARM Linux board (Raspberry Pi 3 or later, 64-bit system):                     bash run-pi.sh --quick && bash run-pi.sh
+
+Unlock the phone, use airplane mode and leave it alone while the full test runs. The test sends nothing anywhere.
+Then: python report.py result-*.jsonl

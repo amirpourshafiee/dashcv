@@ -1,0 +1,3031 @@
+{
+"sets": {
+"wietrznia": {
+"scene": "wietrznia",
+"photos": 225,
+"sift": [
+225,
+1.1728451418088535
+],
+"dash": [
+225,
+1.2282135273082995
+],
+"seconds": 6400,
+"easy": 380,
+"easy, references disagree": 28,
+"hard": 3040,
+"hard, references disagree": 80
+},
+"sheffield_park_3": {
+"scene": "sheffield_park_3",
+"photos": 32,
+"sift": [
+32,
+1.0279141563061671
+],
+"dash": [
+32,
+1.110043404851688
+],
+"seconds": 377,
+"easy": 83,
+"hard": 322,
+"easy, references disagree": 30,
+"hard, references disagree": 15
+},
+"brighton_beach": {
+"scene": "brighton_beach",
+"photos": 18,
+"sift": [
+18,
+0.5725710059168885
+],
+"dash": [
+18,
+0.5997217658214025
+],
+"seconds": 151,
+"easy": 15,
+"easy, references disagree": 1,
+"hard": 77,
+"hard, references disagree": 4
+},
+"decor_shop": {
+"scene": "decor_shop",
+"photos": 32,
+"sift": [
+32,
+0.6698630849609343
+],
+"dash": [
+17,
+0.5130842363886744
+],
+"seconds": 157,
+"own_cameras": true,
+"hard": 90,
+"hard, references disagree": 88,
+"easy": 33,
+"easy, references disagree": 31
+},
+"zwartkops_start_sunset": {
+"scene": "zwartkops_start_sunset",
+"photos": 45,
+"sift": [
+37,
+0.7018576184344983
+],
+"dash": [
+25,
+0.9012980600506116
+],
+"seconds": 704,
+"easy": 61,
+"easy, references disagree": 52,
+"hard": 1
+},
+"overcast_soil_2": {
+"scene": "overcast_soil_2",
+"photos": 28,
+"sift": [
+11,
+0.7240164672035632
+],
+"dash": [
+13,
+0.7727628934850853
+],
+"seconds": 166,
+"hard": 6,
+"hard, references disagree": 6,
+"easy": 7,
+"easy, references disagree": 7
+},
+"christmas_photo_studio_01": {
+"scene": "christmas_photo_studio_01",
+"photos": 32,
+"sift": [
+26,
+0.5299486796014523
+],
+"dash": [
+26,
+0.5649766769739786
+],
+"seconds": 541,
+"hard": 111,
+"hard, references disagree": 63,
+"easy": 57,
+"easy, references disagree": 32
+},
+"zwartkops_start_morning": {
+"scene": "zwartkops_start_morning",
+"photos": 78,
+"sift": [
+78,
+0.7465096721853719
+],
+"dash": [
+78,
+0.8451773694113179
+],
+"seconds": 846,
+"easy": 484,
+"easy, references disagree": 322,
+"hard": 321,
+"hard, references disagree": 83
+},
+"photo_studio_broadway_hall": {
+"scene": "photo_studio_broadway_hall",
+"photos": 28,
+"sift": [
+10,
+0.4477342371446711
+],
+"dash": [
+4,
+0.30484519416386163
+],
+"seconds": 295,
+"easy": 13,
+"easy, references disagree": 13
+},
+"zwartkops_curve_afternoon": {
+"scene": "zwartkops_curve_afternoon",
+"photos": 42,
+"sift": [
+39,
+0.9791997273952436
+],
+"dash": [
+22,
+0.8419797853257883
+],
+"seconds": 1015,
+"easy": 123,
+"easy, references disagree": 122,
+"hard": 115,
+"hard, references disagree": 115
+},
+"beach_parking": {
+"scene": "beach_parking",
+"photos": 37,
+"sift": [
+23,
+0.43978299754759614
+],
+"dash": [
+19,
+0.7083732610569416
+],
+"seconds": 1244,
+"hard": 3,
+"hard, references disagree": 3,
+"easy": 88,
+"easy, references disagree": 88
+},
+"table_mountain_1": {
+"scene": "table_mountain_1",
+"photos": 36,
+"sift": [
+27,
+0.5427789971068816
+],
+"dash": [
+23,
+0.48092342233480656
+],
+"seconds": 430,
+"hard": 33,
+"hard, references disagree": 33,
+"easy": 8,
+"easy, references disagree": 8
+},
+"rhodes_memorial": {
+"scene": "rhodes_memorial",
+"photos": 27,
+"sift": [
+12,
+0.30944587752361274
+],
+"dash": [
+10,
+0.6816614859817897
+],
+"seconds": 443,
+"easy": 12,
+"easy, references disagree": 12,
+"hard": 1,
+"hard, references disagree": 1
+},
+"christmas_photo_studio_05": {
+"scene": "christmas_photo_studio_05",
+"photos": 28,
+"sift": [
+20,
+0.5607253865822339
+],
+"dash": [
+14,
+0.6686527845916413
+],
+"seconds": 296,
+"easy": 89,
+"easy, references disagree": 52,
+"hard": 45,
+"hard, references disagree": 44
+},
+"air_museum_playground": {
+"scene": "air_museum_playground",
+"photos": 28,
+"sift": [
+10,
+0.2975922756190277
+],
+"dash": [
+11,
+0.8763788643646907
+],
+"seconds": 374,
+"hard": 10,
+"hard, references disagree": 10
+},
+"white_cliff_top": {
+"scene": "white_cliff_top",
+"photos": 37,
+"sift": [
+5,
+0.24863425994802343
+],
+"dash": [
+13,
+0.3417450933054494
+],
+"seconds": 149,
+"hard": 3,
+"hard, references disagree": 3
+},
+"green_point_park": {
+"scene": "green_point_park",
+"photos": 35,
+"sift": [
+13,
+0.8935725728693448
+],
+"dash": [
+22,
+0.5265512379031051
+],
+"seconds": 262
+},
+"meadow": {
+"scene": "meadow",
+"photos": 28,
+"sift": [
+3,
+0.4439568212409589
+],
+"dash": [
+3,
+0.5376049442148264
+],
+"seconds": 68,
+"own_cameras": true,
+"hard": 2,
+"hard, references disagree": 2
+},
+"studio_garden": {
+"scene": "studio_garden",
+"photos": 28,
+"sift": [
+11,
+0.3899393513132856
+],
+"dash": [
+10,
+0.5638959775323118
+],
+"seconds": 141,
+"own_cameras": true,
+"easy": 8,
+"hard": 16,
+"easy, references disagree": 6,
+"hard, references disagree": 7
+},
+"christmas_photo_studio_07": {
+"scene": "christmas_photo_studio_07",
+"photos": 28,
+"sift": [
+24,
+0.6086448628136191
+],
+"dash": [
+12,
+0.7028923206835025
+],
+"seconds": 866,
+"own_cameras": true,
+"hard": 52,
+"hard, references disagree": 52,
+"easy": 40,
+"easy, references disagree": 40
+},
+"reinforced_concrete_01": {
+"scene": "reinforced_concrete_01",
+"photos": 28,
+"sift": [
+25,
+0.4541558106669564
+],
+"dash": [
+11,
+0.6793725162495201
+],
+"seconds": 258,
+"own_cameras": true,
+"hard": 23,
+"hard, references disagree": 22,
+"easy": 54,
+"easy, references disagree": 41
+},
+"derelict_overpass": {
+"scene": "derelict_overpass",
+"photos": 38,
+"sift": [
+19,
+0.7081455971183118
+],
+"dash": [
+19,
+0.9281177304756729
+],
+"seconds": 1448,
+"own_cameras": true,
+"easy": 59,
+"easy, references disagree": 52,
+"hard": 13,
+"hard, references disagree": 13
+},
+"orbita": {
+"scene": "orbita",
+"photos": 36,
+"sift": [
+36,
+1.0861112165995417
+],
+"dash": [
+36,
+0.7419106230303936
+],
+"seconds": 103,
+"own_cameras": true,
+"easy": 170,
+"easy, references disagree": 147,
+"hard": 15,
+"hard, references disagree": 12
+},
+"autumn_field": {
+"scene": "autumn_field",
+"photos": 28,
+"sift": [
+26,
+0.6277475402865159
+],
+"dash": [
+15,
+0.5434535810696677
+],
+"seconds": 309,
+"own_cameras": true,
+"easy": 29,
+"easy, references disagree": 29,
+"hard": 18,
+"hard, references disagree": 18
+},
+"abandoned_workshop_02": {
+"scene": "abandoned_workshop_02",
+"photos": 28,
+"sift": [
+28,
+0.4448526669248383
+],
+"dash": [
+28,
+0.6864526330593101
+],
+"seconds": 135,
+"own_cameras": true,
+"easy": 70,
+"hard": 86
+},
+"meadow_2": {
+"scene": "meadow_2",
+"photos": 27,
+"sift": [
+18,
+0.8727172718130367
+],
+"dash": [
+18,
+1.1077620739727516
+],
+"seconds": 54,
+"own_cameras": true,
+"easy": 55,
+"easy, references disagree": 55
+},
+"derelict_highway_noon": {
+"scene": "derelict_highway_noon",
+"photos": 59,
+"sift": [
+2,
+0.2720950284154733
+],
+"dash": [
+11,
+0.7888784003299077
+],
+"seconds": 167,
+"own_cameras": true,
+"easy": 1,
+"easy, references disagree": 1
+},
+"harvest": {
+"scene": "harvest",
+"photos": 31,
+"sift": [
+5,
+0.33630521502771926
+],
+"dash": [
+13,
+0.8629669221850692
+],
+"seconds": 36,
+"own_cameras": true
+},
+"reinforced_concrete_02": {
+"scene": "reinforced_concrete_02",
+"photos": 28,
+"sift": [
+15,
+0.4029921398836284
+],
+"dash": [
+2,
+0.31322311015264515
+],
+"seconds": 70,
+"own_cameras": true,
+"hard": 18,
+"hard, references disagree": 18,
+"easy": 14,
+"easy, references disagree": 14
+},
+"aarfontein_dirt_road": {
+"scene": "aarfontein_dirt_road",
+"photos": 30,
+"sift": [
+17,
+0.5785354912862508
+],
+"dash": [
+17,
+0.6942817241640801
+],
+"seconds": 415,
+"own_cameras": true,
+"easy": 63,
+"hard": 49
+},
+"blue_photo_studio": {
+"scene": "blue_photo_studio",
+"photos": 28,
+"sift": [
+28,
+0.5010562228812612
+],
+"dash": [
+20,
+0.46327619670976444
+],
+"seconds": 102,
+"own_cameras": true,
+"easy": 86,
+"easy, references disagree": 58,
+"hard": 62,
+"hard, references disagree": 39
+},
+"fish_hoek_beach": {
+"scene": "fish_hoek_beach",
+"photos": 27,
+"sift": [
+15,
+0.6101558511226427
+],
+"dash": [
+14,
+0.45273096211715264
+],
+"seconds": 562,
+"own_cameras": true,
+"hard": 9,
+"hard, references disagree": 9,
+"easy": 5,
+"easy, references disagree": 5
+},
+"the_sky_is_on_fire": {
+"scene": "the_sky_is_on_fire",
+"photos": 38,
+"sift": [
+26,
+0.8350360878925375
+],
+"dash": [
+27,
+1.0399897049432278
+],
+"seconds": 471,
+"own_cameras": true,
+"hard": 53,
+"hard, references disagree": 53,
+"easy": 160,
+"easy, references disagree": 159
+}
+},
+"pairs": [
+{
+"scene": "wietrznia",
+"a": "dji_0004.jpg",
+"b": "dji_0039.jpg",
+"angle": 21.9,
+"overlap": 0.431,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0004.jpg",
+"b": "dji_0042.jpg",
+"angle": 30.0,
+"overlap": 0.332,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0005.jpg",
+"b": "dji_0037.jpg",
+"angle": 22.1,
+"overlap": 0.576,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0030.jpg",
+"b": "dji_0032.jpg",
+"angle": 20.2,
+"overlap": 0.549,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0031.jpg",
+"b": "dji_0034.jpg",
+"angle": 28.8,
+"overlap": 0.431,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0035.jpg",
+"b": "dji_0055.jpg",
+"angle": 28.0,
+"overlap": 0.34,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0040.jpg",
+"b": "dji_0051.jpg",
+"angle": 34.6,
+"overlap": 0.289,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0053.jpg",
+"b": "dji_0056.jpg",
+"angle": 29.8,
+"overlap": 0.347,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0061.jpg",
+"b": "dji_0075.jpg",
+"angle": 28.6,
+"overlap": 0.234,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0085.jpg",
+"b": "dji_0132.jpg",
+"angle": 43.6,
+"overlap": 0.297,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0095.jpg",
+"b": "dji_0099.jpg",
+"angle": 38.1,
+"overlap": 0.12,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0095.jpg",
+"b": "dji_0140.jpg",
+"angle": 43.1,
+"overlap": 0.198,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0098.jpg",
+"b": "dji_0100.jpg",
+"angle": 21.6,
+"overlap": 0.5,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0099.jpg",
+"b": "dji_0129.jpg",
+"angle": 21.8,
+"overlap": 0.495,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0104.jpg",
+"b": "dji_0126.jpg",
+"angle": 35.1,
+"overlap": 0.189,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0144.jpg",
+"b": "dji_0181.jpg",
+"angle": 39.0,
+"overlap": 0.162,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0152.jpg",
+"b": "dji_0166.jpg",
+"angle": 33.9,
+"overlap": 0.377,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0153.jpg",
+"b": "dji_0167.jpg",
+"angle": 24.9,
+"overlap": 0.487,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0203.jpg",
+"b": "dji_0207.jpg",
+"angle": 23.6,
+"overlap": 0.501,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0203.jpg",
+"b": "dji_0211.jpg",
+"angle": 29.0,
+"overlap": 0.425,
+"kind": "hard"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0012.jpg",
+"b": "dji_0013.jpg",
+"angle": 11.2,
+"overlap": 0.744,
+"kind": "easy"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0016.jpg",
+"b": "dji_0018.jpg",
+"angle": 13.9,
+"overlap": 0.687,
+"kind": "easy"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0051.jpg",
+"b": "dji_0052.jpg",
+"angle": 10.2,
+"overlap": 0.628,
+"kind": "easy"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0060.jpg",
+"b": "dji_0061.jpg",
+"angle": 11.7,
+"overlap": 0.559,
+"kind": "easy"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0091.jpg",
+"b": "dji_0094.jpg",
+"angle": 7.9,
+"overlap": 0.756,
+"kind": "easy"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0098.jpg",
+"b": "dji_0099.jpg",
+"angle": 10.5,
+"overlap": 0.698,
+"kind": "easy"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0145.jpg",
+"b": "dji_0146.jpg",
+"angle": 10.8,
+"overlap": 0.774,
+"kind": "easy"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0156.jpg",
+"b": "dji_0160.jpg",
+"angle": 13.4,
+"overlap": 0.644,
+"kind": "easy"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0183.jpg",
+"b": "dji_0186.jpg",
+"angle": 12.5,
+"overlap": 0.746,
+"kind": "easy"
+},
+{
+"scene": "wietrznia",
+"a": "dji_0195.jpg",
+"b": "dji_0196.jpg",
+"angle": 10.9,
+"overlap": 0.786,
+"kind": "easy"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0056.jpg",
+"b": "DJI_0059.jpg",
+"angle": 20.2,
+"overlap": 0.618,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0056.jpg",
+"b": "DJI_0064.jpg",
+"angle": 35.8,
+"overlap": 0.478,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0058.jpg",
+"b": "DJI_0065.jpg",
+"angle": 38.6,
+"overlap": 0.419,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0058.jpg",
+"b": "DJI_0073.jpg",
+"angle": 41.5,
+"overlap": 0.403,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0058.jpg",
+"b": "DJI_0081.jpg",
+"angle": 29.7,
+"overlap": 0.53,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0060.jpg",
+"b": "DJI_0073.jpg",
+"angle": 45.4,
+"overlap": 0.293,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0060.jpg",
+"b": "DJI_0080.jpg",
+"angle": 43.8,
+"overlap": 0.3,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0061.jpg",
+"b": "DJI_0081.jpg",
+"angle": 44.8,
+"overlap": 0.395,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0062.jpg",
+"b": "DJI_0079.jpg",
+"angle": 37.8,
+"overlap": 0.468,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0062.jpg",
+"b": "DJI_0080.jpg",
+"angle": 41.5,
+"overlap": 0.458,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0064.jpg",
+"b": "DJI_0077.jpg",
+"angle": 32.8,
+"overlap": 0.398,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0065.jpg",
+"b": "DJI_0082.jpg",
+"angle": 45.1,
+"overlap": 0.285,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0070.jpg",
+"b": "DJI_0082.jpg",
+"angle": 49.1,
+"overlap": 0.183,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0070.jpg",
+"b": "DJI_0085.jpg",
+"angle": 30.7,
+"overlap": 0.488,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0070.jpg",
+"b": "DJI_0086.jpg",
+"angle": 27.0,
+"overlap": 0.404,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0072.jpg",
+"b": "DJI_0074.jpg",
+"angle": 25.7,
+"overlap": 0.438,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0072.jpg",
+"b": "DJI_0079.jpg",
+"angle": 49.3,
+"overlap": 0.168,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0075.jpg",
+"b": "DJI_0084.jpg",
+"angle": 32.1,
+"overlap": 0.375,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0081.jpg",
+"b": "DJI_0085.jpg",
+"angle": 32.8,
+"overlap": 0.351,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0082.jpg",
+"b": "DJI_0085.jpg",
+"angle": 26.5,
+"overlap": 0.455,
+"kind": "hard"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0056.jpg",
+"b": "DJI_0075.jpg",
+"angle": 14.9,
+"overlap": 0.775,
+"kind": "easy"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0057.jpg",
+"b": "DJI_0058.jpg",
+"angle": 7.4,
+"overlap": 0.879,
+"kind": "easy"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0058.jpg",
+"b": "DJI_0060.jpg",
+"angle": 16.2,
+"overlap": 0.636,
+"kind": "easy"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0060.jpg",
+"b": "DJI_0063.jpg",
+"angle": 14.1,
+"overlap": 0.73,
+"kind": "easy"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0063.jpg",
+"b": "DJI_0075.jpg",
+"angle": 18.2,
+"overlap": 0.708,
+"kind": "easy"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0064.jpg",
+"b": "DJI_0074.jpg",
+"angle": 19.1,
+"overlap": 0.71,
+"kind": "easy"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0069.jpg",
+"b": "DJI_0070.jpg",
+"angle": 9.7,
+"overlap": 0.779,
+"kind": "easy"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0075.jpg",
+"b": "DJI_0077.jpg",
+"angle": 13.0,
+"overlap": 0.623,
+"kind": "easy"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0078.jpg",
+"b": "DJI_0080.jpg",
+"angle": 14.6,
+"overlap": 0.706,
+"kind": "easy"
+},
+{
+"scene": "sheffield_park_3",
+"a": "DJI_0083.jpg",
+"b": "DJI_0085.jpg",
+"angle": 19.1,
+"overlap": 0.584,
+"kind": "easy"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0018.jpg",
+"b": "DJI_0030.jpg",
+"angle": 57.7,
+"overlap": 0.39,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0018.jpg",
+"b": "DJI_0031.jpg",
+"angle": 59.6,
+"overlap": 0.222,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0019.jpg",
+"b": "DJI_0027.jpg",
+"angle": 32.8,
+"overlap": 0.293,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0020.jpg",
+"b": "DJI_0026.jpg",
+"angle": 32.4,
+"overlap": 0.289,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0020.jpg",
+"b": "DJI_0029.jpg",
+"angle": 45.2,
+"overlap": 0.11,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0020.jpg",
+"b": "DJI_0030.jpg",
+"angle": 63.3,
+"overlap": 0.102,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0020.jpg",
+"b": "DJI_0033.jpg",
+"angle": 58.6,
+"overlap": 0.23,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0021.jpg",
+"b": "DJI_0025.jpg",
+"angle": 32.4,
+"overlap": 0.308,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0022.jpg",
+"b": "DJI_0026.jpg",
+"angle": 33.3,
+"overlap": 0.197,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0022.jpg",
+"b": "DJI_0034.jpg",
+"angle": 56.6,
+"overlap": 0.382,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0024.jpg",
+"b": "DJI_0033.jpg",
+"angle": 39.7,
+"overlap": 0.281,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0024.jpg",
+"b": "DJI_0034.jpg",
+"angle": 30.5,
+"overlap": 0.534,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0024.jpg",
+"b": "DJI_0035.jpg",
+"angle": 27.2,
+"overlap": 0.926,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0025.jpg",
+"b": "DJI_0033.jpg",
+"angle": 30.7,
+"overlap": 0.748,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0026.jpg",
+"b": "DJI_0035.jpg",
+"angle": 43.7,
+"overlap": 0.124,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0027.jpg",
+"b": "DJI_0031.jpg",
+"angle": 30.3,
+"overlap": 0.663,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0027.jpg",
+"b": "DJI_0034.jpg",
+"angle": 44.4,
+"overlap": 0.199,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0029.jpg",
+"b": "DJI_0032.jpg",
+"angle": 43.0,
+"overlap": 0.113,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0030.jpg",
+"b": "DJI_0032.jpg",
+"angle": 29.1,
+"overlap": 0.181,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0032.jpg",
+"b": "DJI_0034.jpg",
+"angle": 30.6,
+"overlap": 0.339,
+"kind": "hard"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0020.jpg",
+"b": "DJI_0021.jpg",
+"angle": 14.7,
+"overlap": 0.655,
+"kind": "easy"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0021.jpg",
+"b": "DJI_0022.jpg",
+"angle": 14.0,
+"overlap": 0.657,
+"kind": "easy"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0022.jpg",
+"b": "DJI_0023.jpg",
+"angle": 15.3,
+"overlap": 0.534,
+"kind": "easy"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0024.jpg",
+"b": "DJI_0025.jpg",
+"angle": 16.6,
+"overlap": 0.481,
+"kind": "easy"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0025.jpg",
+"b": "DJI_0026.jpg",
+"angle": 15.9,
+"overlap": 0.652,
+"kind": "easy"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0026.jpg",
+"b": "DJI_0027.jpg",
+"angle": 16.1,
+"overlap": 0.636,
+"kind": "easy"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0027.jpg",
+"b": "DJI_0028.jpg",
+"angle": 15.8,
+"overlap": 0.619,
+"kind": "easy"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0028.jpg",
+"b": "DJI_0029.jpg",
+"angle": 16.1,
+"overlap": 0.522,
+"kind": "easy"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0031.jpg",
+"b": "DJI_0032.jpg",
+"angle": 15.0,
+"overlap": 0.54,
+"kind": "easy"
+},
+{
+"scene": "brighton_beach",
+"a": "DJI_0034.jpg",
+"b": "DJI_0035.jpg",
+"angle": 15.4,
+"overlap": 0.554,
+"kind": "easy"
+},
+{
+"scene": "decor_shop",
+"a": "DSC_4585.jpg",
+"b": "DSC_4765.jpg",
+"angle": 23.2,
+"overlap": 0.635,
+"kind": "hard"
+},
+{
+"scene": "decor_shop",
+"a": "DSC_4590.jpg",
+"b": "DSC_4765.jpg",
+"angle": 23.2,
+"overlap": 0.609,
+"kind": "hard"
+},
+{
+"scene": "decor_shop",
+"a": "DSC_4745.jpg",
+"b": "DSC_4765.jpg",
+"angle": 15.0,
+"overlap": 0.422,
+"kind": "easy"
+},
+{
+"scene": "decor_shop",
+"a": "DSC_4750.jpg",
+"b": "DSC_4765.jpg",
+"angle": 14.9,
+"overlap": 0.409,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_sunset",
+"a": "015.jpg",
+"b": "022.jpg",
+"angle": 29.7,
+"overlap": 0.127,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_sunset",
+"a": "001.jpg",
+"b": "015.jpg",
+"angle": 16.2,
+"overlap": 0.18,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_sunset",
+"a": "010.jpg",
+"b": "021.jpg",
+"angle": 5.4,
+"overlap": 0.673,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_sunset",
+"a": "013.jpg",
+"b": "015.jpg",
+"angle": 7.6,
+"overlap": 0.109,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_sunset",
+"a": "013.jpg",
+"b": "017.jpg",
+"angle": 6.4,
+"overlap": 0.32,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_sunset",
+"a": "013.jpg",
+"b": "024.jpg",
+"angle": 6.2,
+"overlap": 0.498,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_sunset",
+"a": "013.jpg",
+"b": "025.jpg",
+"angle": 5.3,
+"overlap": 0.478,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_sunset",
+"a": "015.jpg",
+"b": "021.jpg",
+"angle": 14.1,
+"overlap": 0.164,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_sunset",
+"a": "021.jpg",
+"b": "024.jpg",
+"angle": 9.5,
+"overlap": 0.725,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_sunset",
+"a": "021.jpg",
+"b": "025.jpg",
+"angle": 7.7,
+"overlap": 0.708,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5767.jpg",
+"b": "DSC_5832.jpg",
+"angle": 25.9,
+"overlap": 0.755,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5767.jpg",
+"b": "DSC_5837.jpg",
+"angle": 26.8,
+"overlap": 0.192,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5772.jpg",
+"b": "DSC_5807.jpg",
+"angle": 21.4,
+"overlap": 0.723,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5772.jpg",
+"b": "DSC_5812.jpg",
+"angle": 21.3,
+"overlap": 0.759,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5772.jpg",
+"b": "DSC_5827.jpg",
+"angle": 26.1,
+"overlap": 0.421,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5782.jpg",
+"b": "DSC_5842.jpg",
+"angle": 23.6,
+"overlap": 0.718,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5782.jpg",
+"b": "DSC_5847.jpg",
+"angle": 29.1,
+"overlap": 0.465,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5787.jpg",
+"b": "DSC_5842.jpg",
+"angle": 26.2,
+"overlap": 0.668,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5787.jpg",
+"b": "DSC_5852.jpg",
+"angle": 42.6,
+"overlap": 0.325,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5787.jpg",
+"b": "DSC_5879.jpg",
+"angle": 30.3,
+"overlap": 0.55,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5787.jpg",
+"b": "DSC_5884.jpg",
+"angle": 32.1,
+"overlap": 0.495,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5787.jpg",
+"b": "DSC_5904.jpg",
+"angle": 26.8,
+"overlap": 0.141,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5792.jpg",
+"b": "DSC_5797.jpg",
+"angle": 25.8,
+"overlap": 0.905,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5802.jpg",
+"b": "DSC_5919.jpg",
+"angle": 20.6,
+"overlap": 0.148,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5807.jpg",
+"b": "DSC_5832.jpg",
+"angle": 48.1,
+"overlap": 0.499,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5812.jpg",
+"b": "DSC_5837.jpg",
+"angle": 46.7,
+"overlap": 0.159,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5822.jpg",
+"b": "DSC_5832.jpg",
+"angle": 48.8,
+"overlap": 0.122,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5822.jpg",
+"b": "DSC_5837.jpg",
+"angle": 48.9,
+"overlap": 0.189,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5879.jpg",
+"b": "DSC_5919.jpg",
+"angle": 24.8,
+"overlap": 0.372,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5879.jpg",
+"b": "DSC_5924.jpg",
+"angle": 27.1,
+"overlap": 0.613,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5767.jpg",
+"b": "DSC_5807.jpg",
+"angle": 19.2,
+"overlap": 0.71,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5782.jpg",
+"b": "DSC_5924.jpg",
+"angle": 5.3,
+"overlap": 0.668,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5792.jpg",
+"b": "DSC_5919.jpg",
+"angle": 5.8,
+"overlap": 0.271,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5797.jpg",
+"b": "DSC_5899.jpg",
+"angle": 5.9,
+"overlap": 0.785,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5797.jpg",
+"b": "DSC_5904.jpg",
+"angle": 6.3,
+"overlap": 0.797,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5797.jpg",
+"b": "DSC_5909.jpg",
+"angle": 6.2,
+"overlap": 0.53,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5842.jpg",
+"b": "DSC_5852.jpg",
+"angle": 14.9,
+"overlap": 0.544,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5847.jpg",
+"b": "DSC_5884.jpg",
+"angle": 5.9,
+"overlap": 0.938,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5852.jpg",
+"b": "DSC_5884.jpg",
+"angle": 6.0,
+"overlap": 0.798,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_01",
+"a": "DSC_5899.jpg",
+"b": "DSC_5919.jpg",
+"angle": 14.7,
+"overlap": 0.303,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "001.jpg",
+"b": "034.jpg",
+"angle": 24.8,
+"overlap": 0.12,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "004.jpg",
+"b": "057.jpg",
+"angle": 153.0,
+"overlap": 0.199,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "022.jpg",
+"b": "057.jpg",
+"angle": 168.6,
+"overlap": 0.189,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "027.jpg",
+"b": "052.jpg",
+"angle": 150.9,
+"overlap": 0.168,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "027.jpg",
+"b": "055.jpg",
+"angle": 158.0,
+"overlap": 0.181,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "031.jpg",
+"b": "076.jpg",
+"angle": 144.1,
+"overlap": 0.169,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "031.jpg",
+"b": "077.jpg",
+"angle": 144.1,
+"overlap": 0.174,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "035.jpg",
+"b": "078.jpg",
+"angle": 152.5,
+"overlap": 0.218,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "037.jpg",
+"b": "077.jpg",
+"angle": 135.1,
+"overlap": 0.181,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "040.jpg",
+"b": "057.jpg",
+"angle": 148.2,
+"overlap": 0.222,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "041.jpg",
+"b": "052.jpg",
+"angle": 129.1,
+"overlap": 0.169,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "042.jpg",
+"b": "056.jpg",
+"angle": 121.4,
+"overlap": 0.189,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "043.jpg",
+"b": "076.jpg",
+"angle": 121.1,
+"overlap": 0.224,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "048.jpg",
+"b": "060.jpg",
+"angle": 22.2,
+"overlap": 0.224,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "052.jpg",
+"b": "074.jpg",
+"angle": 119.2,
+"overlap": 0.215,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "054.jpg",
+"b": "069.jpg",
+"angle": 152.0,
+"overlap": 0.15,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "055.jpg",
+"b": "069.jpg",
+"angle": 151.8,
+"overlap": 0.23,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "063.jpg",
+"b": "076.jpg",
+"angle": 162.6,
+"overlap": 0.177,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "069.jpg",
+"b": "074.jpg",
+"angle": 20.2,
+"overlap": 0.797,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "074.jpg",
+"b": "077.jpg",
+"angle": 125.2,
+"overlap": 0.232,
+"kind": "hard"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "001.jpg",
+"b": "073.jpg",
+"angle": 5.6,
+"overlap": 0.286,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "004.jpg",
+"b": "042.jpg",
+"angle": 19.3,
+"overlap": 0.279,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "006.jpg",
+"b": "049.jpg",
+"angle": 8.9,
+"overlap": 0.555,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "021.jpg",
+"b": "028.jpg",
+"angle": 5.6,
+"overlap": 0.115,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "021.jpg",
+"b": "063.jpg",
+"angle": 5.3,
+"overlap": 0.31,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "022.jpg",
+"b": "031.jpg",
+"angle": 6.5,
+"overlap": 0.455,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "045.jpg",
+"b": "051.jpg",
+"angle": 14.9,
+"overlap": 0.637,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "051.jpg",
+"b": "057.jpg",
+"angle": 11.2,
+"overlap": 0.466,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "053.jpg",
+"b": "078.jpg",
+"angle": 13.7,
+"overlap": 0.512,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_start_morning",
+"a": "054.jpg",
+"b": "075.jpg",
+"angle": 12.9,
+"overlap": 0.352,
+"kind": "easy"
+},
+{
+"scene": "zwartkops_curve_afternoon",
+"a": "003.jpg",
+"b": "006.jpg",
+"angle": 11.9,
+"overlap": 0.818,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_05",
+"a": "012.jpg",
+"b": "015.jpg",
+"angle": 20.9,
+"overlap": 0.679,
+"kind": "hard"
+},
+{
+"scene": "christmas_photo_studio_05",
+"a": "001.jpg",
+"b": "005.jpg",
+"angle": 10.6,
+"overlap": 0.19,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_05",
+"a": "001.jpg",
+"b": "012.jpg",
+"angle": 18.1,
+"overlap": 0.969,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_05",
+"a": "001.jpg",
+"b": "013.jpg",
+"angle": 17.2,
+"overlap": 0.621,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_05",
+"a": "002.jpg",
+"b": "013.jpg",
+"angle": 17.2,
+"overlap": 0.621,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_05",
+"a": "004.jpg",
+"b": "006.jpg",
+"angle": 15.5,
+"overlap": 0.922,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_05",
+"a": "004.jpg",
+"b": "014.jpg",
+"angle": 5.8,
+"overlap": 0.959,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_05",
+"a": "005.jpg",
+"b": "014.jpg",
+"angle": 7.1,
+"overlap": 0.168,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_05",
+"a": "012.jpg",
+"b": "014.jpg",
+"angle": 5.7,
+"overlap": 0.919,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_05",
+"a": "013.jpg",
+"b": "015.jpg",
+"angle": 19.0,
+"overlap": 0.755,
+"kind": "easy"
+},
+{
+"scene": "christmas_photo_studio_05",
+"a": "014.jpg",
+"b": "015.jpg",
+"angle": 17.0,
+"overlap": 0.746,
+"kind": "easy"
+},
+{
+"scene": "studio_garden",
+"a": "007.jpg",
+"b": "015.jpg",
+"angle": 29.1,
+"overlap": 0.201,
+"kind": "hard"
+},
+{
+"scene": "studio_garden",
+"a": "007.jpg",
+"b": "016.jpg",
+"angle": 32.8,
+"overlap": 0.207,
+"kind": "hard"
+},
+{
+"scene": "studio_garden",
+"a": "007.jpg",
+"b": "017.jpg",
+"angle": 32.9,
+"overlap": 0.209,
+"kind": "hard"
+},
+{
+"scene": "studio_garden",
+"a": "007.jpg",
+"b": "019.jpg",
+"angle": 40.0,
+"overlap": 0.388,
+"kind": "hard"
+},
+{
+"scene": "studio_garden",
+"a": "008.jpg",
+"b": "015.jpg",
+"angle": 30.4,
+"overlap": 0.16,
+"kind": "hard"
+},
+{
+"scene": "studio_garden",
+"a": "008.jpg",
+"b": "016.jpg",
+"angle": 33.3,
+"overlap": 0.165,
+"kind": "hard"
+},
+{
+"scene": "studio_garden",
+"a": "008.jpg",
+"b": "017.jpg",
+"angle": 33.4,
+"overlap": 0.167,
+"kind": "hard"
+},
+{
+"scene": "studio_garden",
+"a": "008.jpg",
+"b": "019.jpg",
+"angle": 40.1,
+"overlap": 0.397,
+"kind": "hard"
+},
+{
+"scene": "studio_garden",
+"a": "010.jpg",
+"b": "019.jpg",
+"angle": 34.4,
+"overlap": 0.458,
+"kind": "hard"
+},
+{
+"scene": "studio_garden",
+"a": "007.jpg",
+"b": "010.jpg",
+"angle": 8.3,
+"overlap": 0.661,
+"kind": "easy"
+},
+{
+"scene": "studio_garden",
+"a": "008.jpg",
+"b": "010.jpg",
+"angle": 8.5,
+"overlap": 0.594,
+"kind": "easy"
+},
+{
+"scene": "reinforced_concrete_01",
+"a": "DSC_3431.jpg",
+"b": "DSC_3486.jpg",
+"angle": 24.6,
+"overlap": 0.202,
+"kind": "hard"
+},
+{
+"scene": "reinforced_concrete_01",
+"a": "DSC_3366.jpg",
+"b": "DSC_3476.jpg",
+"angle": 5.8,
+"overlap": 0.389,
+"kind": "easy"
+},
+{
+"scene": "reinforced_concrete_01",
+"a": "DSC_3396.jpg",
+"b": "DSC_3416.jpg",
+"angle": 17.3,
+"overlap": 0.362,
+"kind": "easy"
+},
+{
+"scene": "reinforced_concrete_01",
+"a": "DSC_3396.jpg",
+"b": "DSC_3421.jpg",
+"angle": 18.2,
+"overlap": 0.332,
+"kind": "easy"
+},
+{
+"scene": "reinforced_concrete_01",
+"a": "DSC_3406.jpg",
+"b": "DSC_3426.jpg",
+"angle": 5.5,
+"overlap": 0.329,
+"kind": "easy"
+},
+{
+"scene": "reinforced_concrete_01",
+"a": "DSC_3406.jpg",
+"b": "DSC_3486.jpg",
+"angle": 5.6,
+"overlap": 0.736,
+"kind": "easy"
+},
+{
+"scene": "reinforced_concrete_01",
+"a": "DSC_3411.jpg",
+"b": "DSC_3426.jpg",
+"angle": 13.8,
+"overlap": 0.123,
+"kind": "easy"
+},
+{
+"scene": "reinforced_concrete_01",
+"a": "DSC_3411.jpg",
+"b": "DSC_3431.jpg",
+"angle": 14.4,
+"overlap": 0.114,
+"kind": "easy"
+},
+{
+"scene": "reinforced_concrete_01",
+"a": "DSC_3416.jpg",
+"b": "DSC_3481.jpg",
+"angle": 5.9,
+"overlap": 0.386,
+"kind": "easy"
+},
+{
+"scene": "reinforced_concrete_01",
+"a": "DSC_3421.jpg",
+"b": "DSC_3481.jpg",
+"angle": 5.6,
+"overlap": 0.321,
+"kind": "easy"
+},
+{
+"scene": "reinforced_concrete_01",
+"a": "DSC_3426.jpg",
+"b": "DSC_3486.jpg",
+"angle": 7.4,
+"overlap": 0.352,
+"kind": "easy"
+},
+{
+"scene": "derelict_overpass",
+"a": "DSC00235.jpg",
+"b": "DSC00283.jpg",
+"angle": 5.3,
+"overlap": 0.376,
+"kind": "easy"
+},
+{
+"scene": "derelict_overpass",
+"a": "DSC00235.jpg",
+"b": "DSC00284.jpg",
+"angle": 5.5,
+"overlap": 0.67,
+"kind": "easy"
+},
+{
+"scene": "derelict_overpass",
+"a": "DSC00235.jpg",
+"b": "DSC00286.jpg",
+"angle": 5.2,
+"overlap": 0.729,
+"kind": "easy"
+},
+{
+"scene": "derelict_overpass",
+"a": "DSC00241.jpg",
+"b": "DSC00301.jpg",
+"angle": 5.6,
+"overlap": 0.917,
+"kind": "easy"
+},
+{
+"scene": "derelict_overpass",
+"a": "DSC00243.jpg",
+"b": "DSC00301.jpg",
+"angle": 5.7,
+"overlap": 0.868,
+"kind": "easy"
+},
+{
+"scene": "derelict_overpass",
+"a": "DSC00286.jpg",
+"b": "DSC00301.jpg",
+"angle": 5.4,
+"overlap": 0.888,
+"kind": "easy"
+},
+{
+"scene": "derelict_overpass",
+"a": "DSC00290.jpg",
+"b": "DSC00301.jpg",
+"angle": 6.3,
+"overlap": 0.952,
+"kind": "easy"
+},
+{
+"scene": "orbita",
+"a": "Orbita_20180816_01_15.jpg",
+"b": "Orbita_20180816_01_23.jpg",
+"angle": 23.5,
+"overlap": 0.44,
+"kind": "hard"
+},
+{
+"scene": "orbita",
+"a": "Orbita_20180816_01_16.jpg",
+"b": "Orbita_20180816_01_23.jpg",
+"angle": 21.5,
+"overlap": 0.466,
+"kind": "hard"
+},
+{
+"scene": "orbita",
+"a": "Orbita_20180816_01_17.jpg",
+"b": "Orbita_20180816_01_23.jpg",
+"angle": 20.0,
+"overlap": 0.462,
+"kind": "hard"
+},
+{
+"scene": "orbita",
+"a": "Orbita_20180816_01_12.jpg",
+"b": "Orbita_20180816_01_19.jpg",
+"angle": 7.7,
+"overlap": 0.786,
+"kind": "easy"
+},
+{
+"scene": "orbita",
+"a": "Orbita_20180816_01_12.jpg",
+"b": "Orbita_20180816_01_20.jpg",
+"angle": 8.4,
+"overlap": 0.778,
+"kind": "easy"
+},
+{
+"scene": "orbita",
+"a": "Orbita_20180816_01_12.jpg",
+"b": "Orbita_20180816_01_22.jpg",
+"angle": 9.2,
+"overlap": 0.809,
+"kind": "easy"
+},
+{
+"scene": "orbita",
+"a": "Orbita_20180816_01_13.jpg",
+"b": "Orbita_20180816_01_19.jpg",
+"angle": 7.2,
+"overlap": 0.848,
+"kind": "easy"
+},
+{
+"scene": "orbita",
+"a": "Orbita_20180816_01_14.jpg",
+"b": "Orbita_20180816_01_18.jpg",
+"angle": 5.7,
+"overlap": 0.927,
+"kind": "easy"
+},
+{
+"scene": "orbita",
+"a": "Orbita_20180816_01_14.jpg",
+"b": "Orbita_20180816_01_19.jpg",
+"angle": 6.8,
+"overlap": 0.914,
+"kind": "easy"
+},
+{
+"scene": "orbita",
+"a": "Orbita_20180816_01_15.jpg",
+"b": "Orbita_20180816_01_20.jpg",
+"angle": 6.7,
+"overlap": 0.931,
+"kind": "easy"
+},
+{
+"scene": "orbita",
+"a": "Orbita_20180816_01_15.jpg",
+"b": "Orbita_20180816_01_21.jpg",
+"angle": 5.7,
+"overlap": 0.931,
+"kind": "easy"
+},
+{
+"scene": "orbita",
+"a": "Orbita_20180816_01_17.jpg",
+"b": "Orbita_20180816_01_22.jpg",
+"angle": 5.3,
+"overlap": 0.897,
+"kind": "easy"
+},
+{
+"scene": "orbita",
+"a": "Orbita_20180816_01_20.jpg",
+"b": "Orbita_20180816_01_23.jpg",
+"angle": 14.0,
+"overlap": 0.487,
+"kind": "easy"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "001.jpg",
+"b": "021.jpg",
+"angle": 117.6,
+"overlap": 0.111,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "002.jpg",
+"b": "014.jpg",
+"angle": 60.6,
+"overlap": 0.175,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "002.jpg",
+"b": "015.jpg",
+"angle": 71.9,
+"overlap": 0.114,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "002.jpg",
+"b": "018.jpg",
+"angle": 116.3,
+"overlap": 0.136,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "002.jpg",
+"b": "020.jpg",
+"angle": 116.3,
+"overlap": 0.136,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "005.jpg",
+"b": "022.jpg",
+"angle": 111.8,
+"overlap": 0.104,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "006.jpg",
+"b": "012.jpg",
+"angle": 20.6,
+"overlap": 0.806,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "006.jpg",
+"b": "013.jpg",
+"angle": 20.3,
+"overlap": 0.727,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "007.jpg",
+"b": "016.jpg",
+"angle": 142.8,
+"overlap": 0.115,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "008.jpg",
+"b": "018.jpg",
+"angle": 104.6,
+"overlap": 0.106,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "008.jpg",
+"b": "023.jpg",
+"angle": 138.1,
+"overlap": 0.104,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "009.jpg",
+"b": "018.jpg",
+"angle": 104.3,
+"overlap": 0.196,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "009.jpg",
+"b": "021.jpg",
+"angle": 104.6,
+"overlap": 0.121,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "010.jpg",
+"b": "015.jpg",
+"angle": 59.0,
+"overlap": 0.207,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "011.jpg",
+"b": "016.jpg",
+"angle": 100.9,
+"overlap": 0.116,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "014.jpg",
+"b": "020.jpg",
+"angle": 46.1,
+"overlap": 0.164,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "019.jpg",
+"b": "025.jpg",
+"angle": 26.0,
+"overlap": 0.317,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "020.jpg",
+"b": "022.jpg",
+"angle": 29.9,
+"overlap": 0.523,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "021.jpg",
+"b": "022.jpg",
+"angle": 28.9,
+"overlap": 0.561,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "021.jpg",
+"b": "026.jpg",
+"angle": 33.3,
+"overlap": 0.447,
+"kind": "hard"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "001.jpg",
+"b": "010.jpg",
+"angle": 11.5,
+"overlap": 0.534,
+"kind": "easy"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "003.jpg",
+"b": "005.jpg",
+"angle": 7.0,
+"overlap": 0.781,
+"kind": "easy"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "004.jpg",
+"b": "008.jpg",
+"angle": 14.6,
+"overlap": 0.247,
+"kind": "easy"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "005.jpg",
+"b": "008.jpg",
+"angle": 14.6,
+"overlap": 0.455,
+"kind": "easy"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "006.jpg",
+"b": "010.jpg",
+"angle": 15.9,
+"overlap": 0.324,
+"kind": "easy"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "009.jpg",
+"b": "012.jpg",
+"angle": 8.6,
+"overlap": 0.41,
+"kind": "easy"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "016.jpg",
+"b": "026.jpg",
+"angle": 11.3,
+"overlap": 0.575,
+"kind": "easy"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "017.jpg",
+"b": "021.jpg",
+"angle": 16.6,
+"overlap": 0.646,
+"kind": "easy"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "017.jpg",
+"b": "023.jpg",
+"angle": 11.3,
+"overlap": 0.802,
+"kind": "easy"
+},
+{
+"scene": "abandoned_workshop_02",
+"a": "017.jpg",
+"b": "025.jpg",
+"angle": 8.0,
+"overlap": 0.371,
+"kind": "easy"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "005.jpg",
+"b": "025.jpg",
+"angle": 23.1,
+"overlap": 0.576,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "005.jpg",
+"b": "026.jpg",
+"angle": 21.1,
+"overlap": 0.4,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "005.jpg",
+"b": "027.jpg",
+"angle": 21.5,
+"overlap": 0.41,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "005.jpg",
+"b": "028.jpg",
+"angle": 20.6,
+"overlap": 0.42,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "011.jpg",
+"b": "024.jpg",
+"angle": 29.2,
+"overlap": 0.304,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "011.jpg",
+"b": "028.jpg",
+"angle": 26.9,
+"overlap": 0.325,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "011.jpg",
+"b": "029.jpg",
+"angle": 27.2,
+"overlap": 0.402,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "013.jpg",
+"b": "024.jpg",
+"angle": 21.1,
+"overlap": 0.823,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "017.jpg",
+"b": "024.jpg",
+"angle": 23.7,
+"overlap": 0.351,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "017.jpg",
+"b": "025.jpg",
+"angle": 23.4,
+"overlap": 0.501,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "017.jpg",
+"b": "026.jpg",
+"angle": 21.9,
+"overlap": 0.364,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "017.jpg",
+"b": "027.jpg",
+"angle": 22.1,
+"overlap": 0.363,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "017.jpg",
+"b": "028.jpg",
+"angle": 21.3,
+"overlap": 0.372,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "018.jpg",
+"b": "026.jpg",
+"angle": 21.6,
+"overlap": 0.35,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "018.jpg",
+"b": "027.jpg",
+"angle": 21.8,
+"overlap": 0.348,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "019.jpg",
+"b": "025.jpg",
+"angle": 24.0,
+"overlap": 0.476,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "019.jpg",
+"b": "028.jpg",
+"angle": 22.3,
+"overlap": 0.352,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "019.jpg",
+"b": "029.jpg",
+"angle": 22.3,
+"overlap": 0.456,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "020.jpg",
+"b": "024.jpg",
+"angle": 24.1,
+"overlap": 0.312,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "021.jpg",
+"b": "027.jpg",
+"angle": 21.8,
+"overlap": 0.305,
+"kind": "hard"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "005.jpg",
+"b": "012.jpg",
+"angle": 9.1,
+"overlap": 0.825,
+"kind": "easy"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "011.jpg",
+"b": "019.jpg",
+"angle": 5.6,
+"overlap": 0.885,
+"kind": "easy"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "011.jpg",
+"b": "023.jpg",
+"angle": 11.2,
+"overlap": 0.666,
+"kind": "easy"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "013.jpg",
+"b": "021.jpg",
+"angle": 14.4,
+"overlap": 0.383,
+"kind": "easy"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "017.jpg",
+"b": "020.jpg",
+"angle": 5.5,
+"overlap": 0.823,
+"kind": "easy"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "017.jpg",
+"b": "023.jpg",
+"angle": 8.4,
+"overlap": 0.7,
+"kind": "easy"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "018.jpg",
+"b": "019.jpg",
+"angle": 5.5,
+"overlap": 0.942,
+"kind": "easy"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "021.jpg",
+"b": "023.jpg",
+"angle": 8.1,
+"overlap": 0.776,
+"kind": "easy"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "023.jpg",
+"b": "026.jpg",
+"angle": 15.1,
+"overlap": 0.379,
+"kind": "easy"
+},
+{
+"scene": "aarfontein_dirt_road",
+"a": "024.jpg",
+"b": "029.jpg",
+"angle": 5.9,
+"overlap": 0.711,
+"kind": "easy"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0584.jpg",
+"b": "DSC_0674.jpg",
+"angle": 26.3,
+"overlap": 0.118,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0589.jpg",
+"b": "DSC_0674.jpg",
+"angle": 23.7,
+"overlap": 0.185,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0589.jpg",
+"b": "DSC_0689.jpg",
+"angle": 25.8,
+"overlap": 0.198,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0599.jpg",
+"b": "DSC_0674.jpg",
+"angle": 22.9,
+"overlap": 0.151,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0599.jpg",
+"b": "DSC_0689.jpg",
+"angle": 24.8,
+"overlap": 0.157,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0609.jpg",
+"b": "DSC_0699.jpg",
+"angle": 21.5,
+"overlap": 0.292,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0614.jpg",
+"b": "DSC_0699.jpg",
+"angle": 24.2,
+"overlap": 0.286,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0619.jpg",
+"b": "DSC_0699.jpg",
+"angle": 25.6,
+"overlap": 0.263,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0659.jpg",
+"b": "DSC_0679.jpg",
+"angle": 36.8,
+"overlap": 0.583,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0659.jpg",
+"b": "DSC_0684.jpg",
+"angle": 36.2,
+"overlap": 0.901,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0659.jpg",
+"b": "DSC_0689.jpg",
+"angle": 36.1,
+"overlap": 0.608,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0659.jpg",
+"b": "DSC_0709.jpg",
+"angle": 36.2,
+"overlap": 0.77,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0664.jpg",
+"b": "DSC_0674.jpg",
+"angle": 36.4,
+"overlap": 0.621,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0664.jpg",
+"b": "DSC_0684.jpg",
+"angle": 36.2,
+"overlap": 0.903,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0664.jpg",
+"b": "DSC_0709.jpg",
+"angle": 36.2,
+"overlap": 0.768,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0669.jpg",
+"b": "DSC_0679.jpg",
+"angle": 36.9,
+"overlap": 0.504,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0669.jpg",
+"b": "DSC_0684.jpg",
+"angle": 36.3,
+"overlap": 0.762,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0669.jpg",
+"b": "DSC_0689.jpg",
+"angle": 36.2,
+"overlap": 0.53,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0669.jpg",
+"b": "DSC_0694.jpg",
+"angle": 36.2,
+"overlap": 0.326,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0669.jpg",
+"b": "DSC_0709.jpg",
+"angle": 36.2,
+"overlap": 0.732,
+"kind": "hard"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0584.jpg",
+"b": "DSC_0629.jpg",
+"angle": 14.9,
+"overlap": 0.283,
+"kind": "easy"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0584.jpg",
+"b": "DSC_0699.jpg",
+"angle": 17.4,
+"overlap": 0.389,
+"kind": "easy"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0584.jpg",
+"b": "DSC_0704.jpg",
+"angle": 9.1,
+"overlap": 0.17,
+"kind": "easy"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0589.jpg",
+"b": "DSC_0619.jpg",
+"angle": 11.4,
+"overlap": 0.536,
+"kind": "easy"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0589.jpg",
+"b": "DSC_0704.jpg",
+"angle": 9.3,
+"overlap": 0.127,
+"kind": "easy"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0599.jpg",
+"b": "DSC_0619.jpg",
+"angle": 11.0,
+"overlap": 0.509,
+"kind": "easy"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0599.jpg",
+"b": "DSC_0704.jpg",
+"angle": 8.9,
+"overlap": 0.186,
+"kind": "easy"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0604.jpg",
+"b": "DSC_0624.jpg",
+"angle": 8.4,
+"overlap": 0.289,
+"kind": "easy"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0604.jpg",
+"b": "DSC_0629.jpg",
+"angle": 8.4,
+"overlap": 0.303,
+"kind": "easy"
+},
+{
+"scene": "blue_photo_studio",
+"a": "DSC_0609.jpg",
+"b": "DSC_0704.jpg",
+"angle": 14.7,
+"overlap": 0.553,
+"kind": "easy"
+},
+{
+"scene": "the_sky_is_on_fire",
+"a": "IMG_0818.jpg",
+"b": "IMG_0827.jpg",
+"angle": 14.3,
+"overlap": 0.991,
+"kind": "easy"
+}
+]
+}

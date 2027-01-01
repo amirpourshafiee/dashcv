@@ -1,0 +1,30 @@
+
+phone: 152 pairs. Truth check, LoMa-B: 92% of 40 cameras within 5 degrees
+  DASH, embedded             AUC@5  68.6   within 5 degrees  91%   mean     97 ms, middle     93
+  DASH, views                AUC@5  67.3   within 5 degrees  91%   mean    155 ms, middle    150   embedded minus it  +1.3 [-0.2, +2.7]
+  DASH, one look             AUC@5  63.1   within 5 degrees  85%   mean     84 ms, middle     82   embedded minus it  +5.5 [+2.7, +9.1]
+  DASH, everything on        AUC@5  70.8   within 5 degrees  93%   mean    338 ms, middle    315   embedded minus it  -2.2 [-3.9, -0.4]
+  ORB                        AUC@5  35.3   within 5 degrees  57%   mean    506 ms, middle    481   embedded minus it +33.3 [+27.7, +39.4]
+  SIFT                       AUC@5  56.7   within 5 degrees  80%   mean    157 ms, middle    143   embedded minus it +11.9 [+8.7, +15.6]
+  XFeat quick                AUC@5  42.9   within 5 degrees  66%   mean    159 ms, middle    153   embedded minus it +25.7 [+20.1, +31.6]
+  XFeat + LighterGlue 1024   AUC@5  53.5   within 5 degrees  74%   mean    234 ms, middle    228   embedded minus it +15.1 [+10.5, +20.4]
+  XFeat + LighterGlue 2048   AUC@5  58.9   within 5 degrees  82%   mean    670 ms, middle    639   embedded minus it  +9.7 [+5.8, +14.2]
+  LoMa-B64, pico             AUC@5  60.6   within 5 degrees  88%   mean    259 ms, middle    258   embedded minus it  +8.0 [+4.7, +11.7]
+  LoMa-B64, nano             AUC@5  70.1   within 5 degrees  94%   mean    426 ms, middle    421   embedded minus it  -1.5 [-4.7, +2.0]
+  LoMa-B64, micro            AUC@5  70.3   within 5 degrees  93%   mean    806 ms, middle    801   embedded minus it  -1.7 [-4.8, +1.2]
+
+rooms: 121 pairs. Truth check, LoMa-B: 92% of 40 cameras within 5 degrees
+  DASH, embedded             AUC@5  19.9   within 5 degrees  32%   mean     61 ms, middle     52
+  DASH, views                AUC@5  17.9   within 5 degrees  31%   mean     76 ms, middle     67   embedded minus it  +2.0 [-1.3, +5.9]
+  DASH, one look             AUC@5  14.9   within 5 degrees  27%   mean     36 ms, middle     33   embedded minus it  +5.1 [+1.8, +8.8]
+  DASH, everything on        AUC@5  25.0   within 5 degrees  41%   mean    126 ms, middle    117   embedded minus it  -5.1 [-9.4, -2.1]
+  ORB                        AUC@5   6.9   within 5 degrees  16%   mean    158 ms, middle     91   embedded minus it +13.0 [+9.0, +17.6]
+  SIFT                       AUC@5   5.8   within 5 degrees  10%   mean     65 ms, middle     64   embedded minus it +14.2 [+9.8, +19.4]
+  XFeat quick                AUC@5  13.8   within 5 degrees  26%   mean    145 ms, middle    144   embedded minus it  +6.1 [+1.2, +12.1]
+  XFeat + LighterGlue 1024   AUC@5  18.0   within 5 degrees  36%   mean    209 ms, middle    208   embedded minus it  +1.9 [-2.5, +6.5]
+  XFeat + LighterGlue 2048   AUC@5  21.2   within 5 degrees  39%   mean    625 ms, middle    632   embedded minus it  -1.3 [-5.8, +4.1]
+  LoMa-B64, pico             AUC@5  17.7   within 5 degrees  36%   mean    256 ms, middle    253   embedded minus it  +2.2 [-3.5, +7.9]
+  LoMa-B64, nano             AUC@5  26.7   within 5 degrees  50%   mean    407 ms, middle    400   embedded minus it  -6.8 [-13.0, -0.4]
+  LoMa-B64, micro            AUC@5  37.0   within 5 degrees  61%   mean    778 ms, middle    740   embedded minus it -17.1 [-22.8, -11.8]
+
+mean time over all pairs: {'DASH, embedded': 81, 'DASH, views': 120, 'DASH, one look': 62, 'DASH, everything on': 244, 'ORB': 352, 'SIFT': 116, 'XFeat quick': 153, 'XFeat + LighterGlue 1024': 223, 'XFeat + LighterGlue 2048': 650, 'LoMa-B64, pico': 257, 'LoMa-B64, nano': 417, 'LoMa-B64, micro': 794}

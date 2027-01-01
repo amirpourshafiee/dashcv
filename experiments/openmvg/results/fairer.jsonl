@@ -1,0 +1,51 @@
+{"kind": "time", "what": "OpenMVG 1600", "seconds": 52.8, "steps": [47.7, 3.8, 1.3]}
+{"kind": "matches", "what": "OpenMVG 1600", "points": 3794, "pairs": 825, "matches": 109481}
+{"kind": "time", "what": "DASH 1600, 3800", "seconds": 18.9, "steps": [8.6, 10.3]}
+{"kind": "matches", "what": "DASH 1600, 3800", "points": 3800, "pairs": 909, "matches": 372642}
+{"kind": "time", "what": "DASH 1600, 8192", "seconds": 44.0, "steps": [12.1, 31.9]}
+{"kind": "matches", "what": "DASH 1600, 8192", "points": 8192, "pairs": 938, "matches": 889440}
+{"kind": "time", "what": "OpenMVG 2736", "seconds": 130.9, "steps": [115.7, 13.5, 1.7]}
+{"kind": "matches", "what": "OpenMVG 2736", "points": 10199, "pairs": 881, "matches": 237383}
+{"kind": "time", "what": "DASH 2736, 3800", "seconds": 29.1, "steps": [20.7, 8.4]}
+{"kind": "matches", "what": "DASH 2736, 3800", "points": 3800, "pairs": 894, "matches": 271850}
+{"kind": "time", "what": "DASH 2736, 8192", "seconds": 50.5, "steps": [23.5, 27.1]}
+{"kind": "matches", "what": "DASH 2736, 8192", "points": 8192, "pairs": 924, "matches": 627018}
+{"kind": "time", "what": "OpenMVG 1600", "seconds": 51.9, "steps": [47.2, 3.5, 1.1]}
+{"kind": "time", "what": "DASH 1600, 3800", "seconds": 18.9, "steps": [8.6, 10.3]}
+{"kind": "time", "what": "DASH 1600, 8192", "seconds": 43.8, "steps": [11.6, 32.2]}
+{"kind": "time", "what": "OpenMVG 2736", "seconds": 127.2, "steps": [111.6, 13.9, 1.7]}
+{"kind": "time", "what": "DASH 2736, 3800", "seconds": 29.9, "steps": [21.1, 8.8]}
+{"kind": "time", "what": "DASH 2736, 8192", "seconds": 51.7, "steps": [24.3, 27.4]}
+{"kind": "time", "what": "OpenMVG 1600", "seconds": 49.3, "steps": [44.5, 3.7, 1.1]}
+{"kind": "time", "what": "DASH 1600, 3800", "seconds": 18.7, "steps": [8.2, 10.4]}
+{"kind": "time", "what": "DASH 1600, 8192", "seconds": 48.7, "steps": [13.4, 35.4]}
+{"kind": "time", "what": "OpenMVG 2736", "seconds": 140.8, "steps": [125.1, 14.1, 1.7]}
+{"kind": "time", "what": "DASH 2736, 3800", "seconds": 29.5, "steps": [20.7, 8.7]}
+{"kind": "time", "what": "DASH 2736, 8192", "seconds": 51.6, "steps": [24.1, 27.5]}
+{"kind": "map", "what": "DASH 1600, 3800", "seed": 0, "placed": 176, "of": 176, "points": 46450, "position_m": 0.09847, "seconds": 117}
+{"kind": "map", "what": "DASH 1600, 3800", "seed": 1, "placed": 176, "of": 176, "points": 46465, "position_m": 0.10001, "seconds": 119}
+{"kind": "map", "what": "DASH 1600, 3800", "seed": 2, "placed": 176, "of": 176, "points": 46384, "position_m": 0.09695, "seconds": 126}
+{"kind": "map", "what": "DASH 1600, 8192", "seed": 0, "placed": 176, "of": 176, "points": 107065, "position_m": 0.08096, "seconds": 260}
+{"kind": "map", "what": "DASH 1600, 8192", "seed": 1, "placed": 176, "of": 176, "points": 107053, "position_m": 0.08098, "seconds": 260}
+{"kind": "map", "what": "DASH 1600, 8192", "seed": 2, "placed": 176, "of": 176, "points": 107052, "position_m": 0.08075, "seconds": 276}
+{"kind": "map", "what": "DASH 2736, 3800", "seed": 0, "placed": 176, "of": 176, "points": 34962, "position_m": 0.10348, "seconds": 129}
+{"kind": "map", "what": "DASH 2736, 3800", "seed": 1, "placed": 176, "of": 176, "points": 34963, "position_m": 0.10336, "seconds": 123}
+{"kind": "map", "what": "DASH 2736, 3800", "seed": 2, "placed": 176, "of": 176, "points": 34975, "position_m": 0.10305, "seconds": 130}
+{"kind": "map", "what": "DASH 2736, 8192", "seed": 0, "placed": 176, "of": 176, "points": 81891, "position_m": 0.08785, "seconds": 219}
+{"kind": "map", "what": "DASH 2736, 8192", "seed": 1, "placed": 176, "of": 176, "points": 81890, "position_m": 0.08787, "seconds": 228}
+{"kind": "map", "what": "DASH 2736, 8192", "seed": 2, "placed": 176, "of": 176, "points": 81910, "position_m": 0.08651, "seconds": 237}
+{"kind": "map", "what": "OpenMVG 1600", "seed": 0, "placed": 176, "of": 176, "points": 14281, "position_m": 0.08854, "seconds": 64}
+{"kind": "map", "what": "OpenMVG 1600", "seed": 1, "placed": 176, "of": 176, "points": 14285, "position_m": 0.089, "seconds": 62}
+{"kind": "map", "what": "OpenMVG 1600", "seed": 2, "placed": 176, "of": 176, "points": 14282, "position_m": 0.08885, "seconds": 61}
+{"kind": "map", "what": "OpenMVG 2736", "seed": 0, "placed": 176, "of": 176, "points": 29594, "position_m": 0.07644, "seconds": 97}
+{"kind": "map", "what": "OpenMVG 2736", "seed": 1, "placed": 176, "of": 176, "points": 29624, "position_m": 0.07538, "seconds": 93}
+{"kind": "map", "what": "OpenMVG 2736", "seed": 2, "placed": 176, "of": 176, "points": 29598, "position_m": 0.07651, "seconds": 97}
+{"kind": "time", "what": "DASH 1600, 16384", "extra": true, "seconds": 156.4, "steps": [25.2, 131.3]}
+{"kind": "matches", "what": "DASH 1600, 16384", "extra": true, "points": 16384, "pairs": 958, "matches": 2042021}
+{"kind": "time", "what": "DASH 2736, 16384", "extra": true, "seconds": 161.7, "steps": [42.4, 119.3]}
+{"kind": "matches", "what": "DASH 2736, 16384", "extra": true, "points": 16384, "pairs": 946, "matches": 1331038}
+{"kind": "disk", "what": "OpenMVG 1600, finding points, files in memory", "extra": true, "seconds": 54.8, "processor_seconds": 105.1, "system_seconds": 3.5}
+{"kind": "map", "what": "DASH 1600, 16384", "seed": 0, "placed": 176, "of": 176, "points": 219743, "position_m": 0.07314, "seconds": 630}
+{"kind": "map", "what": "DASH 1600, 16384", "seed": 1, "placed": 176, "of": 176, "points": 219908, "position_m": 0.07314, "seconds": 637}
+{"kind": "disk", "what": "OpenMVG 1600, finding points, files in memory", "extra": true, "seconds": 53.7, "processor_seconds": 102.8, "system_seconds": 3.5}
+{"kind": "disk", "what": "OpenMVG 1600, finding points, files in memory", "extra": true, "seconds": 49.5, "processor_seconds": 95.2, "system_seconds": 3.5}
