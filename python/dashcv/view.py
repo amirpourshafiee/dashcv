@@ -169,7 +169,7 @@ input[type=number]{width:84px}
 .stat{background:var(--panel);border-radius:8px;padding:8px 14px;min-width:110px}.stat b{display:block;font-size:20px}.stat span{color:var(--dim);font-size:12px}
 #message{padding:6px 20px;color:#ffa046;min-height:30px}
 #stage{padding:0 20px 20px}canvas#view{width:100%;display:block;border-radius:8px;touch-action:none}
-#zoom{display:flex;gap:10px;align-items:center;padding-top:10px;color:var(--dim);flex-wrap:wrap}#zoom canvas{width:200px;height:200px;background:var(--panel);border-radius:8px}
+#zoom{display:flex;gap:10px;align-items:center;padding-top:10px;color:var(--dim);flex-wrap:wrap}#zoom[hidden]{display:none}#zoom canvas{width:200px;height:200px;background:var(--panel);border-radius:8px}
 input[type=file]{display:none}
 </style></head><body>
 <header><h1>DASH viewer</h1><p>Drop two photos of the same place or thing. Nothing leaves this computer.</p></header>

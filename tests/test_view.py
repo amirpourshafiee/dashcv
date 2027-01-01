@@ -118,3 +118,8 @@ def test_the_script_of_the_page_parses(tmp_path):
     script = re.search(r"<script>(.*)</script>", view.PAGE, re.S)[1]
     (tmp_path / "page.js").write_text(script, encoding="utf8")
     subprocess.run(["node", "--check", str(tmp_path / "page.js")], check=True)
+
+
+def test_the_magnifier_stays_hidden_until_a_match_is_pointed_at():
+    from dashcv import view
+    assert "#zoom[hidden]{display:none}" in view.PAGE
