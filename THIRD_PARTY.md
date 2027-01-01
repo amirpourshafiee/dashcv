@@ -7,7 +7,7 @@ The built-in model (`model/dash.model`) is a linear projection fitted to DASH de
 | part | where | license |
 |---|---|---|
 | the first public DASH, `dashcv` 0.2 | `core/`, changed as listed in `core/README.md`; `model/dash.model` is its `model.npz` in another format | MIT, `core/LICENSE.dashcv`. Copyright Amir Pourshafiee |
-| [SIMDe](https://github.com/simd-everywhere/simde) | only in ARM builds of the Python engine (`engine/`), downloaded when building. The library no longer uses it | MIT, text below |
+| [SIMDe](https://github.com/simd-everywhere/simde) | in ARM builds of the Python engine (`engine/`) and in the browser demo (`web/`), not in the library | MIT, text below |
 | C++ runtime | compiled into the Android build (LLVM libc++), and into programs built with `cmake/embedded-arm64.cmake` (GCC libstdc++) | Apache-2.0 with LLVM exception; GPL-3.0 with the GCC Runtime Library Exception. Both exceptions allow linking into any program |
 | AdaLAM match filter | `core/core.cpp`, rewritten from the paper (Cavalli et al., ECCV 2020) and kornia's version | BSD-3-Clause (original repository, read on 2026-12-30), text below; kornia: Apache-2.0 |
 
@@ -79,7 +79,7 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-## SIMDe (ARM builds of the Python engine only)
+## SIMDe (ARM builds of the Python engine, and the browser demo)
 
 https://github.com/simd-everywhere/simde
 

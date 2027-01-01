@@ -47,6 +47,8 @@ One photo against many: `extract` each photo once, then `match_features`. To fin
 
 ## See it
 
+**[Try it in your browser](https://amirpourshafiee.github.io/dashcv/)**: nothing to install, and your photos are not uploaded. It is a few times slower there than the native library ([how it is built](web/README.md)).
+
 ```bash
 dash-view                      # opens a page in your browser: drop two photos on it
 dash-view left.jpg right.jpg   # or name them

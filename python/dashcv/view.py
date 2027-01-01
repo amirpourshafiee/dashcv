@@ -246,19 +246,17 @@ async function match() {
   if (busy || !(photos[0] && photos[1])) return;
   busy = true; $("go").disabled = true; say("Matching...");
   const [a, b] = photos, mine = generation;
-  const q = new URLSearchParams({wa: a.picture.width, ha: a.picture.height, wb: b.picture.width, hb: b.picture.height, preset: $("preset").value});
-  if ($("grow").checked) q.set("grow", "1");
-  if ($("saddles").checked) q.set("saddles", "1");
-  if ($("max").value) q.set("max_keypoints", $("max").value);
-  if ($("rotation").value !== "") q.set("rotation", $("rotation").value);
+  const settings = {preset: $("preset").value};
+  if ($("grow").checked) settings.grow = 1;
+  if ($("saddles").checked) settings.saddles = 1;
+  if ($("max").value) settings.max_keypoints = $("max").value;
+  if ($("rotation").value !== "") settings.rotation = $("rotation").value;
   try {
-    const answer = await fetch("/match?" + q, {method: "POST", headers: {"X-Dash-View": "1"}, body: new Blob([a.gray, b.gray])});
-    const data = await answer.json();
-    if (!answer.ok) throw new Error(data.error);
+    const data = await solve(a, b, settings);
     if (mine === generation) {
       result = data; picked = -1; $("zoom").hidden = true; $("save").disabled = false; $("stats").replaceChildren();
       stat(data.matches.length, "matches");
-      stat(`${Math.round(data.ms)} ms`, "this computer, pixels to matches");
+      stat(`${Math.round(data.ms)} ms`, TIMED);
       stat(`${data.rotation.toFixed(1)}°`, data.given_rotation ? "rotation, as given" : `rotation found, ${Math.round(100 * data.support)}% of votes`);
       stat(`${data.found_a} / ${data.found_b}`, "keypoints in A / B");
       say(data.matches.length < 15 ? "Very few matches. The photos may not overlap, or differ too much in light or viewpoint for DASH." : "Point at a match to look at it closely.");
@@ -374,11 +372,21 @@ $("save").addEventListener("click", () => $("view").toBlob(blob => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }));
 
+// <backend> where the matching happens: web/build.py puts a version that runs in the browser in place of this block
+const TIMED = "this computer, pixels to matches";
+async function solve(a, b, settings) {
+  const q = new URLSearchParams({wa: a.picture.width, ha: a.picture.height, wb: b.picture.width, hb: b.picture.height, ...settings});
+  const answer = await fetch("/match?" + q, {method: "POST", headers: {"X-Dash-View": "1"}, body: new Blob([a.gray, b.gray])});
+  const data = await answer.json();
+  if (!answer.ok) throw new Error(data.error);
+  return data;
+}
 (async () => {
   const names = await (await fetch("/photos")).json();
   for (let i = 0; i < names.length; i++) if (!await load(i, await (await fetch(`/photo/${i}`)).blob(), names[i])) return;
   if (names.length === 2) match();
 })();
+// </backend>
 </script></body></html>
 """
 
