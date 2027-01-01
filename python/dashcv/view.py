@@ -107,6 +107,12 @@ def server(port=0, photos=()):
                 self.error(404, "not found")
 
         def do_POST(self):
+            # Read the body before any refusal: closing with it unread resets the connection on Windows, and the refusal is lost.
+            try:
+                size = int(self.headers.get("Content-Length", ""))
+            except ValueError:
+                size = -1
+            body = self.rfile.read(size) if 0 < size <= MAX_BODY else b""
             if not self.local():
                 return
             url = urlsplit(self.path)
@@ -114,11 +120,10 @@ def server(port=0, photos=()):
                 return self.error(404, "not found")
             if self.headers.get("X-Dash-View") != "1":  # another website cannot send this header without permission, and none is given
                 return self.error(403, "only the page of this server may ask")
+            if not 0 < size <= MAX_BODY:
+                return self.error(413, "photos too large")
             try:
-                size = int(self.headers.get("Content-Length", ""))
-                if not 0 < size <= MAX_BODY:
-                    return self.error(413, "photos too large")
-                result = run(self.rfile.read(size), parse_qs(url.query))
+                result = run(body, parse_qs(url.query))
             except (ValueError, dashcv.Error) as e:
                 return self.error(400, str(e))
             self.reply(200, json.dumps(result).encode())
