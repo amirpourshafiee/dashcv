@@ -53,13 +53,16 @@ One photo against many: `extract` each photo once, then `match_features`. To fin
 
 ## How good is it?
 
-Camera pose accuracy on 1462 photo pairs from 17 [ETH3D](https://www.eth3d.net) scenes that played no part in the design. AUC@5 is the area under the pose error curve up to 5 degrees; higher is better.
+Camera pose accuracy on 1462 photo pairs from 17 [ETH3D](https://www.eth3d.net) test scenes. Settings were chosen on 8 other scenes, but the test pairs have been scored several times during development. AUC@5 is the area under the pose error curve up to 5 degrees; higher is better.
 
 | method | AUC@5 |
 |---|---|
+| **DASH**, all options on, 16384 keypoints | 89.8 |
+| ALIKED + LightGlue, 8192 keypoints | 89.4 |
+| ALIKED + LightGlue, 4096 keypoints | 88.5 |
+| **DASH**, 16384 keypoints | 87.2 |
 | ALIKED + LightGlue, 2048 keypoints | 86.2 |
-| DASH**, 16384 keypoints | 87.2 |
-| DASH** (8192 keypoints) | 85.2 |
+| **DASH**, 8192 keypoints | 85.2 |
 | DSP-SIFT (COLMAP) | 79.8 |
 | RootSIFT (OpenCV) | 77.5 |
 | XFeat + LighterGlue, 4096 keypoints | 73.0 |
@@ -67,7 +70,7 @@ Camera pose accuracy on 1462 photo pairs from 17 [ETH3D](https://www.eth3d.net) 
 | SURF (OpenCV) | 51.2 |
 | ORB (OpenCV) | 37.7 |
 
-On harder benchmarks the picture changes. Higher is better:
+The top two rows are level, not a lead for DASH. On harder benchmarks the picture changes. Higher is better:
 
 | method | HardMatch | WxBS |
 |---|---|---|
@@ -104,7 +107,7 @@ pip install -e '.[test]' ./engine && python -m pytest
 ```bibtex
 @misc{pourshafiee2026dash,
   author = {Amir Pourshafiee},
-  title  = {DASH: A Classical Local Feature for CPUs, and an Account of Where It Loses},
+  title  = {DASH: A Classical Local Feature for Processors, and an Account of Where It Loses},
   year   = {2026},
   url    = {https://github.com/amirpourshafiee/dashcv}
 }

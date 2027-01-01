@@ -9,7 +9,7 @@ DASH finds the same points in two photos using only a processor. It is built fro
 | question | answer |
 |---|---|
 | Better than SIFT? | Yes, in every accuracy test here |
-| As good as neural matchers? | Level with ALIKED + LightGlue on some sets, far behind LoMa and ALIKED on hard ones |
+| As good as neural matchers? | With all options on, level with ALIKED + LightGlue on ETH3D. Far behind LoMa on hard pairs |
 | Fast? | On a phone's processor, 2 times as fast as SIFT and 8 times as fast as the LoMa that beats it |
 | With a graphics or neural chip? | Then its speed advantage is mostly gone |
 
@@ -39,7 +39,7 @@ All scores: higher is better. **AUC@5** is the area under the curve of camera po
 | ALIKED + LightGlue | 8192 | 89.4 |
 | ALIKED + LightGlue | 4096 | 88.5 |
 | **DASH** | 16384 | **87.2** |
-| **DASH**, embedded preset | 8192 | 87.1 |
+| **DASH**, embedded preset | 8192 | 87.2 |
 | ALIKED + LightGlue | 2048 | 86.2 |
 | **DASH** | 8192 | **85.2** |
 | DSP-SIFT (COLMAP) | 2048 or 8192 | 79.8 |
@@ -52,6 +52,8 @@ All scores: higher is better. **AUC@5** is the area under the curve of camera po
 
 DASH rows are version 1.0 of this package; the others were measured with the research code on the same pairs ([protocol](../engine/docs/eth3d_protocol.md)). ALIKED with 4096 and 8192 keypoints was run on a GPU. The inlier threshold is 0.5 px for 8192 keypoints and 1 px for 16384, as chosen on separate tuning scenes; the embedded and grow rows use the threshold of their budget. ETH3D's ground truth was found partly with SIFT features, which may favour SIFT-like detectors.
 
+**Read the top rows with care.** DASH with all options (89.8) and ALIKED with 8192 keypoints (89.4) are level: the 95% interval of the difference is -0.8 to +1.7 over pairs and -2.4 to +3.2 over whole scenes. Plain DASH with 16384 keypoints is 2.2 below ALIKED 8192 (-3.4 to -1.0 over pairs, -5.2 to +1.2 over scenes). The split into 8 tuning and 17 test scenes is ours, and the test pairs were reused: four rounds of research code were scored on them, and the released package later, with options developed after the first round.
+
 **What each part adds** (research code, same pairs):
 
 | step | AUC@5 |
@@ -60,9 +62,13 @@ DASH rows are version 1.0 of this package; the others were measured with the res
 | + AdaLAM filter | 71.0 |
 | + DASH detector | 80.0 |
 | + DASH descriptor | 85.3 |
+| DASH, ratio test in place of AdaLAM | 85.4 |
+| DASH, an orientation per keypoint | 85.5 |
 | DASH with only 2048 keypoints | 65.9 |
 
-DASH needs many keypoints. With 2048 it is well behind ALIKED.
+On these nearly upright pairs, neither AdaLAM nor the single rotation raises the score. The rotation was tested on MegaDepth-1500 with the second photo turned at random (research code, 8192 keypoints, ratio test): one rotation per pair scores 58.4 against 56.7 for one orientation per keypoint (difference 1.7, 95% interval 0.8 to 2.5). MegaDepth-1500 influenced the design.
+
+DASH needs many keypoints. With 2048 it is well behind ALIKED with a ratio test (65.9 against 75.9).
 
 ### Four other sets
 
@@ -74,11 +80,11 @@ Research engine, PoseLib as the pose estimator, AUC@5:
 | ALIKED 2048 + LightGlue | 67.2 | 69.3 | 65.8 | not run |
 | XFeat + LighterGlue | 59.6 | 62.6 | 59.1 | 20.0 |
 
-MegaDepth-1500 partly informed the design of DASH.
+These sets informed design decisions. DASH is behind ALIKED on PhotoTourism and PragueParks and behind XFeat on ScanNet.
 
 ### Hard benchmarks
 
-Large changes of viewpoint, light, season or sensor. None of this data was used to make DASH.
+Large changes of viewpoint, light, season or sensor. HardMatch and WxBS were not used to make DASH. HardMatch comes from LoMa's authors, and LoMa's training data may share places with it (not checked).
 
 | method | HardMatch, 200 pairs (mAA) | WxBS, 32 pairs (mAA) | TUM indoor, 148 pairs (AUC@5) |
 |---|---|---|---|
@@ -110,7 +116,7 @@ RoMa v2, a dense matcher, scored 65.2 on WxBS and 45.7 on the first 60 HardMatch
 | ORB, 8192 points | 35.3 | 6.9 | 352 ms |
 | ORB, 1000 points | 19.5 | 1.2 | 22 ms |
 
-The DASH rows were timed in a later run on the same machine than the others, so compare times roughly. The embedded preset was chosen with other photos, but these pairs had been scored once before its last change. Details: [embedded](../experiments/embedded/README.md).
+The DASH rows were timed in a later run on the same machine than the others, so compare times roughly. The embedded preset was changed twice after these pairs had first been scored (the keypoints voting for the rotation, then the removal of viewpoint correction), so its row is weaker evidence than the rival rows. LoMa nano and micro are more accurate than DASH on both sets. Details: [embedded](../experiments/embedded/README.md).
 
 ## Speed
 
@@ -138,14 +144,14 @@ iPhone 16, each method at its fastest ([phone2](../experiments/phone2/README.md)
 
 | method | time per pair |
 |---|---|
-| DASH, default, processor | 48 ms |
+| DASH one look, processor | 48 ms |
 | LoMa "nano", Core ML | 113 ms |
 | XFeat + LighterGlue 1024, Core ML | 130 ms |
 | LoMa "micro", Core ML | 184 ms |
 
-LoMa "nano" is more accurate than DASH's default (64.6 and 41.7 against 54.4 and 26.7 AUC@5 on phone and hall pairs) and takes 2.4 times as long, after about 12 seconds of loading.
+"One look" was an earlier version of the simplest DASH mode, not the released default. The DASH time is from one run and the others from a second run the same day. LoMa "nano" is much more accurate than that DASH mode (64.6 and 41.7 against 54.4 and 26.7 AUC@5 on 152 phone pairs and 116 pairs in an industrial hall) and takes 2.4 times as long, after about 12 seconds of loading.
 
-**With a good graphics card** the neural matchers catch up or win. In an earlier version of DASH with a GPU port, at equal accuracy it took 81 ms against ALIKED + LightGlue's 134 on an NVIDIA A10, but 87 against 67 on an A100 ([engine](../engine/docs/experiments.md)). That mode used a feature that is no longer included.
+**With a good graphics card** the neural matchers can be expected to catch up or win. The released package has not been compared with them on one.
 
 ## Whole tasks
 

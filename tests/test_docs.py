@@ -23,7 +23,7 @@ def test_the_writeup_has_the_measured_numbers():
     for label, setting in ((r"\*\*DASH\*\*, grow and saddles, 16384", "everything"), (r"\*\*DASH\*\*, embedded", "embedded"), (r"\*\*DASH\*\*", "default")):
         cells = [c.strip() for c in re.search(rf"^\| {label} \|(.*)\|$", page.split("### Hard benchmarks")[1], re.M)[1].split("|")][:2]
         assert [float(c) for c in cells] == [round(mean(setting, "HardMatch"), 1), round(mean(setting, "WxBS"), 1)], setting
-    for run, rows in {"loma": {"DASH, default, processor": "DASH, one look, all cores"}, "chip": {'LoMa "nano", Core ML': "LoMa nano, Core ML", 'LoMa "micro", Core ML': "LoMa micro, Core ML", r"XFeat \+ LighterGlue 1024, Core ML": "XFeat + LighterGlue 1024, Core ML"}}.items():
+    for run, rows in {"loma": {"DASH one look, processor": "DASH, one look, all cores"}, "chip": {'LoMa "nano", Core ML': "LoMa nano, Core ML", 'LoMa "micro", Core ML': "LoMa micro, Core ML", r"XFeat \+ LighterGlue 1024, Core ML": "XFeat + LighterGlue 1024, Core ML"}}.items():
         ms = {m["name"]: round(m["ms"]) for m in json.load(gzip.open(ROOT / f"apps/speedtest/results/iphone16-{run}-2026-12-28.json.gz"))["methods"]}
         for row, name in rows.items():
             assert re.search(rf"^\| {row} \| (\d+) ms", page, re.M)[1] == str(ms[name]), name
