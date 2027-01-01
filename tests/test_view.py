@@ -123,3 +123,10 @@ def test_the_script_of_the_page_parses(tmp_path):
 def test_the_magnifier_stays_hidden_until_a_match_is_pointed_at():
     from dashcv import view
     assert "#zoom[hidden]{display:none}" in view.PAGE
+
+
+def test_a_refusal_is_received_even_with_a_large_body(base):
+    # closing with the body unread resets the connection, and the client never sees why it was refused
+    for _ in range(3):
+        status, _ = post(base, body=b"\0" * 8_000_000, headers={})
+        assert status == 403
