@@ -214,7 +214,7 @@ def scenes(s):
     def headline(t):
         im, d = frame("Why another one", "Many machines have only a processor free", "Neural matchers are more accurate on hard photos. DASH is for the case\nwhere there is no graphics or neural chip to run them.")
         stats = [(f"{number(phone['DASH, embedded'][0]):.0f} ms", "per photo pair on a Pixel 4", f"SIFT: {number(phone['SIFT'][0]):.0f} ms   LoMa nano: {number(phone['LoMa nano'][0]):.0f} ms"),
-                 (f"{number(eth['DASH'][1]):.1f}", "ETH3D pose score, 16384 points", f"RootSIFT: {number(eth['RootSIFT (OpenCV)'][1]):.1f}   ALIKED+LightGlue 2048: {number(eth['ALIKED + LightGlue  '][1]):.1f}"),
+                 (f"{number(eth['DASH'][1]):.1f}", "ETH3D pose score, 16384 points", f"RootSIFT: {number(eth['RootSIFT (OpenCV)'][1]):.1f}   ALIKED+LightGlue 8192: {number(eth['ALIKED + LightGlue'][1]):.1f}"),
                  ("0", "neural networks", "classical steps and one learned matrix")]
         for n, (big, what, against) in enumerate(stats):
             if t < 0.5 + n * 1.5:
@@ -405,7 +405,7 @@ def scenes(s):
 
     @scene(14)
     def apple(t):
-        im, d = frame("Speed: with a neural chip", "On an iPhone 16 the gap narrows", "Given Apple's neural chip (Core ML), LoMa nano takes only 2.4 times as long as DASH\nand is more accurate. Then the choice is not obvious.")
+        im, d = frame("Speed: with a neural chip", "On an iPhone 16 the gap narrows", "Given Apple's neural chip (Core ML), LoMa nano takes only 2.4 times as long as an earlier\nDASH mode (\"one look\") and is much more accurate. Then the choice is not obvious.")
         rows = [(m.replace(", processor", " (processor)").replace(", Core ML", " (Core ML)"), number(v[0]), BLUE if "DASH" in m else GREY, "DASH" in m) for m, v in iphone.items()]
         bars(d, t, rows, 420, 1100, 140, 370, 200, "{:.0f} ms")
         if t > 5:
@@ -414,7 +414,7 @@ def scenes(s):
 
     @scene(20)
     def scatter(t):
-        im, d = frame("Speed against accuracy", "Top left is best: accurate and quick", "Unused pairs, 2 server processor cores. DASH embedded is near LoMa on phone videos at a fraction\nof the time. In rooms, LoMa nano and micro are clearly better.")
+        im, d = frame("Speed against accuracy", "Top left is best: accurate and quick", "Phone and room pairs, 2 server processor cores. DASH embedded is near LoMa on phone videos at a fraction\nof the time. In rooms, LoMa nano and micro are clearly better.")
         named = [("DASH, embedded", "DASH embedded"), ("DASH, default", "DASH"), ("LoMa micro", "LoMa micro"), ("LoMa nano", "LoMa nano"), ("LoMa pico", "LoMa pico"), ("XFeat + LighterGlue 2048", "XFeat+LG"), ("SIFT", "SIFT"), ("XFeat quick", "XFeat quick"), ("ORB, 1000 points", "ORB 1000")]
         for col, (column, title_, lo, hi) in enumerate(((0, "phone videos, 152 pairs", 0, 80), (1, "indoor rooms, 121 pairs", 0, 45))):
             left, right, top, bottom = 90 + col * 610, 610 + col * 610, 150, 560
@@ -448,7 +448,7 @@ def scenes(s):
 
     @scene(18)
     def accuracy(t):
-        im, d = frame("Accuracy: ETH3D", "1462 pairs from 17 scenes", "With the same 8192 points ALIKED + LightGlue is ahead (89.4 against 85.2). DASH passes it\nonly with more points and extra options. Higher is better.")
+        im, d = frame("Accuracy: ETH3D", "1462 pairs from 17 scenes", "With the same 8192 points ALIKED + LightGlue is ahead (89.4 against 85.2). DASH draws level\nonly with more points and extra options. Higher is better.")
         rows = []
         for name, cells in eth.items():
             clean = name.strip().replace(" (OpenCV)", "").replace(" (COLMAP)", "").replace("DASH, grow and saddles", "DASH everything").replace(", embedded preset", " embedded")
@@ -459,7 +459,7 @@ def scenes(s):
 
     @scene(12)
     def ablation(t):
-        im, d = frame("What matters", "What each part adds on ETH3D", "The detector and the descriptor do the work. The filter alone adds nothing,\nand too few points ruins it. (Research code, same pairs.)")
+        im, d = frame("What matters", "What each part adds on ETH3D", "The detector and the descriptor do the work. The filter and the single rotation add nothing\non these upright photos, and too few points ruins it. (Research code, same pairs.)")
         rows = [(name, number(cells[0]), ORANGE if "only" in name else BLUE, True) for name, cells in parts.items()]
         bars(d, t * 0.7, rows, 440, 1100, 150, 520, 100, "{:.1f}")
         return im
