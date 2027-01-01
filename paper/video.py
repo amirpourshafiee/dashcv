@@ -409,7 +409,7 @@ def scenes(s):
         rows = [(m.replace(", processor", " (processor)").replace(", Core ML", " (Core ML)"), number(v[0]), BLUE if "DASH" in m else GREY, "DASH" in m) for m, v in iphone.items()]
         bars(d, t, rows, 420, 1100, 140, 370, 200, "{:.0f} ms")
         if t > 5:
-            table_frame(d, t - 5, ["ACCURACY (AUC@5)", "PHONE VIDEOS", "HALL"], [("DASH, default", "54.4", "26.7"), ("LoMa nano", "64.6", "41.7")], [300, 640, 880], 420, 46)
+            table_frame(d, t - 5, ["ACCURACY (AUC@5)", "PHONE VIDEOS", "HALL"], [("DASH one look", "54.4", "26.7"), ("LoMa nano", "64.6", "41.7")], [300, 640, 880], 420, 46)
         return im
 
     @scene(20)

@@ -27,7 +27,7 @@ def test_the_tables_of_the_writeup_are_found():
     assert video.number(video.table("| method | keypoints | AUC@5 |")["DASH"][1]) == 87.2
     assert video.number(video.table("| method | HardMatch")["DASH, embedded"][1]) == 9.5
     assert video.number(video.table("| method | Pixel 4 phone")["DASH, embedded"][0]) == 166
-    assert video.number(video.table("| method | time per pair |")["DASH, default, processor"][0]) == 48
+    assert video.number(video.table("| method | time per pair |")["DASH one look, processor"][0]) == 48
 
 
 def test_every_recorded_mode_is_one_the_script_measures():
