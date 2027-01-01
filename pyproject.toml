@@ -27,6 +27,7 @@ Issues = "https://github.com/amirpourshafiee/dashcv/issues"
 [project.scripts]
 dash-colmap = "dash_colmap.__main__:main"
 dash-tune = "dash_tune.__main__:main"
+dash-view = "dashcv.view:main"
 
 [tool.scikit-build]
 cmake.version = ">=3.20"
